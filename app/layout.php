@@ -18,7 +18,7 @@ function site_header(string $title, string $extraHead = '', bool $noindex = true
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= base_path() ?>/css/style.css?v=26">
+<link rel="stylesheet" href="<?= base_path() ?>/css/style.css?v=27">
 <?= $extraHead ?>
 </head>
 <body>
@@ -184,7 +184,8 @@ function site_footer(string $afterScripts = ''): void
 <script src="<?= base_path() ?>/api/category-urls.php"></script>
 <script src="<?= base_path() ?>/js/nav-data.js?v=4"></script>
 <script src="<?= base_path() ?>/js/catalog-data.js?v=4"></script>
-<script src="<?= base_path() ?>/js/main.js?v=9"></script>
+<script>window.SB_WA = <?= json_encode((string) (array_values(site_numbers())[1]["wa"] ?? array_values(site_numbers())[0]["wa"] ?? "")) ?>;</script>
+<script src="<?= base_path() ?>/js/main.js?v=10"></script>
 <?= $afterScripts ?>
 <script src="<?= base_path() ?>/api/tracking-config.php"></script>
 <script src="<?= base_path() ?>/js/tracking.js?v=1"></script>

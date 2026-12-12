@@ -173,7 +173,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= base_path() ?>/css/style.css?v=26">
+<link rel="stylesheet" href="<?= base_path() ?>/css/style.css?v=27">
 </head>
 <body class="has-pp-bar">
 
@@ -615,7 +615,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
 <script src="<?= base_path() ?>/api/category-urls.php"></script>
 <script src="<?= base_path() ?>/js/nav-data.js?v=4"></script>
 <script src="<?= base_path() ?>/js/catalog-data.js?v=4"></script>
-<script src="<?= base_path() ?>/js/main.js?v=9"></script>
+<script src="<?= base_path() ?>/js/main.js?v=10"></script>
 <?php if ($product): ?>
 <script>
   Object.assign(window.I18N.dict, {

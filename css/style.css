@@ -1348,6 +1348,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; font-weight: 700; 
   transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 40;
 }
+.wa-float { position: fixed; left: 20px; bottom: 20px; z-index: 80; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px 11px 13px; border-radius: 999px; background: #25D366; color: #fff; font-weight: 700; font-size: .95rem; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+.wa-float:hover { background: #1ebe5b; color: #fff; }
+body.has-pp-bar .wa-float { bottom: 88px; }
+@media (max-width: 640px) { .wa-float { padding: 12px; } .wa-float span { display: none; } }
 .scroll-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .scroll-top:hover { background: var(--ink-deep); }
 
