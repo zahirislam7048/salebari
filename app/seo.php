@@ -94,6 +94,9 @@ function ld_organization(): array
         '@type'    => 'Organization',
         'name'     => 'SaleBari',
         'url'      => abs_url(base_path() . '/'),
+        'description' => 'SaleBari is an online marketplace in Bangladesh where independent sellers list property, vehicles, electronics, household goods, agro products, travel services and jobs, and buyers contact them directly by WhatsApp or phone.',
+        'areaServed'  => ['@type' => 'Country', 'name' => 'Bangladesh'],
+        'knowsAbout'  => ['Online marketplace', 'Real estate in Bangladesh', 'Flats and land for sale', 'Electronics', 'Vehicles', 'Household goods', 'Livestock and agro', 'Travel services'],
         'logo'     => abs_url('/assets/og-default.png'),
         'sameAs'   => ['https://www.facebook.com/thesalebari', 'https://www.linkedin.com/company/sale-bari/'],
         'contactPoint' => array_map(function ($n) {

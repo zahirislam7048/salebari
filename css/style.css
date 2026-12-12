@@ -2191,6 +2191,12 @@ html[lang="bn"] .ss-card [data-lang="en"], html:not([lang="bn"]) .ss-card [data-
 .category-guide details, .page-guide details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 15px; margin: 0 0 9px; }
 .category-guide summary, .page-guide summary { font-weight: 700; cursor: pointer; }
 .category-guide details p, .page-guide details p { margin: 9px 0 0; }
+.attr-table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: .95rem; background: #fff; }
+.attr-table th, .attr-table td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; line-height: 1.55; }
+.attr-table thead th { background: var(--cream, #f7f3ea); }
+.attr-table tbody th { font-weight: 700; white-space: nowrap; }
+.guide-note { font-size: .92rem; margin-top: 18px; }
+@media (max-width: 640px) { .attr-table { display: block; overflow-x: auto; } .attr-table tbody th { white-space: normal; } }
 .category-guide a, .page-guide a { color: var(--gold-deep); font-weight: 600; }
 .category-guide ul, .page-guide ul { list-style: disc; }
 .category-guide ol, .page-guide ol { list-style: decimal; }

@@ -5,8 +5,8 @@
      - a short overview of each main category        (category_topic_overviews)
      - an overview, three buying checks and one question for each sub category   (category_packs)
      - one line on what each sub sub category is and what to check               (category_leaf_notes)
-   plus fixed text about how buying on SaleBari works. No prices, no brand claims, no statistics.
-   A category with no entry still gets a full page from the generic parts. */
+   plus the attribute/value tables in category_attribute_sets() (app/category_attributes.php).
+   Text that would repeat on every page is linked, not copied. No prices, no brand claims, no statistics. */
 
 function category_topic_overviews(): array
 {
@@ -389,6 +389,10 @@ function category_guide_words(string $html): int
  */
 function category_guide_html(array $cat, array $children, array $trail, ?string $cityName = null): string
 {
+    /* Semantic layout: answer first (what the entity is), then its attributes with values (what to compare),
+       then the checks in the order a buyer acts, then the one question specific to this entity.
+       Text that would be identical on every category page (how SaleBari works, selling) is not repeated
+       here: it lives once on /help/ and /sell/ and is linked in one sentence. */
     $name   = (string) $cat['name_en'];
     $path   = category_index()[(int) $cat['id']]['path'] ?? '';
     $parts  = explode('/', $path);
@@ -397,78 +401,96 @@ function category_guide_html(array $cat, array $children, array $trail, ?string 
     $topOv  = category_topic_overviews();
     $packs  = category_packs();
     $leafN  = category_leaf_notes();
-    $pack   = $packs[implode('/', array_slice($parts, 0, 2))] ?? null;
+    $sets   = category_attribute_sets();
+    $key2   = implode('/', array_slice($parts, 0, 2));
+    $pack   = $packs[$key2] ?? null;
+    $set    = $level >= 2 ? ($sets[$key2] ?? null) : null;
     $leaf   = $leafN[$path] ?? null;
-    $nameLc = $name;
     $where  = $cityName ? " in $cityName" : '';
+    $parent = $level >= 2 ? ($trail[$level - 2] ?? null) : null;
 
     $h = '<section class="category-guide">';
 
-    /* ---- about ---- */
-    $h .= '<h2>About ' . e($name) . e($where) . '</h2>';
+    /* ---- definition ---- */
+    $h .= '<h2>What is ' . e($name) . '?</h2>';
     if ($level === 1) {
-        $h .= '<p>' . e($topOv[$top] ?? ($name . ' brings together listings from sellers across Bangladesh.')) . '</p>';
-        if ($children) {
-            $h .= '<p>Inside ' . e($name) . ' you can browse ' . natural_list(array_map(function ($c) { return e($c['name_en']); }, array_slice($children, 0, 12))) . '. Each of these has its own page with listings and buying advice, so you can go straight to the type of product or service you need.</p>';
-        }
+        $h .= '<p>' . e($topOv[$top] ?? ($name . ' is a main category of listings from sellers across Bangladesh.')) . '</p>';
     } elseif ($level === 2) {
-        $h .= '<p>' . e($pack['a'] ?? ($name . ' listings from sellers across Bangladesh.')) . '</p>';
-        if ($children) {
-            $h .= '<p>This section is divided into ' . natural_list(array_map(function ($c) { return e($c['name_en']); }, $children)) . '. Pick the one that matches what you are looking for, or browse the latest listings above.</p>';
-        } else {
-            $h .= '<p>' . e($name) . ' is part of ' . e($trail[0]['name_en'] ?? '') . '. New listings appear here as sellers add them, and you can message a seller directly about any listing that interests you.</p>';
-        }
+        $h .= '<p>' . e($pack['a'] ?? ($name . ' is a section of ' . ($parent['name_en'] ?? 'SaleBari') . '.')) . '</p>';
     } else {
-        $h .= '<p>' . e($leaf ?? ($name . ' listings from sellers across Bangladesh.')) . '</p>';
-        if (!empty($pack['a'])) {
-            $h .= '<p>' . e($name) . ' sits within ' . e($trail[1]['name_en'] ?? '') . '. ' . e($pack['a']) . '</p>';
-        }
+        $def = $leaf ?? ($name . ' is a type of ' . ($parent['name_en'] ?? 'listing') . '.');
+        $h .= '<p>' . e($def) . ($parent ? ' It is one type of <a href="' . e(category_url($parent)) . '">' . e($parent['name_en']) . '</a>.' : '') . '</p>';
     }
     if ($cityName) {
-        $h .= '<p>This page shows ' . e($name) . ' listings from sellers in ' . e($cityName) . '. Buying locally makes it easier to see the item or visit the seller, to agree delivery and to sort out any problem quickly. If you cannot find what you want in ' . e($cityName) . ', go back to the main ' . e($name) . ' page to see listings from all over Bangladesh.</p>';
+        $h .= '<p>This page lists only ' . e($name) . ' offered by sellers in ' . e($cityName) . ', so you can see the item in person and arrange local delivery. <a href="' . e(category_url($cat)) . '">All ' . e($name) . ' across Bangladesh</a>.</p>';
     }
 
-    /* ---- what to check ---- */
+    /* ---- level 1: the sections and what each covers (parent -> child) ---- */
+    if ($level === 1 && $children) {
+        $h .= '<h2>Sections of ' . e($name) . '</h2><table class="attr-table"><thead><tr><th>Section</th><th>What it covers</th></tr></thead><tbody>';
+        foreach ($children as $c) {
+            $cp   = category_index()[(int) $c['id']]['path'] ?? '';
+            $desc = $packs[$cp]['a'] ?? '';
+            $desc = $desc !== '' ? preg_replace('/(?<=\.)\s.*$/s', '', $desc) : '';
+            $h .= '<tr><td><a href="' . e(category_url($c)) . '">' . e($c['name_en']) . '</a></td><td>' . e($desc) . '</td></tr>';
+        }
+        $h .= '</tbody></table>';
+    }
+
+    /* ---- attributes and values ---- */
+    if ($set) {
+        $label = $level === 3 && $parent ? $parent['name_en'] : $name;
+        $h .= '<h2>What to compare in ' . e($name) . '</h2>';
+        if ($level === 3) {
+            $h .= '<p>' . e($name) . ' is compared on the same attributes as other ' . e($label) . ':</p>';
+        }
+        $h .= '<table class="attr-table"><thead><tr><th>Attribute</th><th>Values</th><th>Why it matters</th></tr></thead><tbody>';
+        foreach ($set['attrs'] as [$a, $v, $why]) {
+            $h .= '<tr><th scope="row">' . e($a) . '</th><td>' . e($v) . '</td><td>' . e($why) . '</td></tr>';
+        }
+        $h .= '</tbody></table>';
+    }
+
+    /* ---- checks, in the order the buyer acts ---- */
     $tips = $pack['t'] ?? [];
-    $h .= '<h2>What to check before you buy ' . e($name) . '</h2><ul>';
-    foreach ($tips as $t) {
-        $h .= '<li>' . e($t) . '</li>';
-    }
     if ($level === 3 && $leaf) {
-        $h .= '<li>Specific to ' . e($name) . ': ' . e(lcfirst(preg_replace('/^.*?\.\s+/', '', $leaf, 1) ?: $leaf)) . '</li>';
+        $spec = preg_replace('/^.*?\.\s+/', '', $leaf, 1);
+        if ($spec && $spec !== $leaf) {
+            $tips[] = ucfirst($spec);
+        }
     }
-    $h .= '<li>Ask the seller for clear photos of the actual item, or a short video, and compare them with the listing.</li>';
-    $h .= '<li>Compare the same specification across two or three sellers, and include delivery and any installation in the price you compare.</li>';
-    $h .= '<li>Keep the chat messages, the invoice and any warranty card until you are satisfied with the purchase.</li>';
-    $h .= '</ul>';
-
-    /* ---- how buying works ---- */
-    $h .= '<h2>How buying ' . e($name) . ' works on SaleBari</h2>';
-    $h .= '<p>SaleBari is a marketplace where independent sellers list their products and services. Open a listing to see the photos, the description and the seller\'s details, then use the WhatsApp or Call button to talk to the seller directly. You agree the price, the payment method and the delivery or pick-up with the seller. SaleBari does not take payment for products on the site, so no money moves through us and the seller\'s own return, exchange and warranty terms apply.</p>';
-    $h .= '<p>New seller accounts and listings are reviewed by the SaleBari team before they go live. If you see something that looks wrong, such as a price that seems too good to be true, wrong information or a suspected scam, use the "Report this ad" link on the listing and we will look into it. You can also save listings with the heart icon to compare them later.</p>';
-
-    /* ---- questions ---- */
-    $h .= '<h2>Questions about ' . e($name) . '</h2>';
-    $qa = [
-        ['How do I buy ' . $name . $where . ' on SaleBari?', 'Open a listing, read the details, and message or call the seller using the buttons on the page. Agree the price, the payment and the delivery with the seller, and inspect the item before you pay in full where you can.'],
-        ['Are the prices on SaleBari final?', 'Prices are set by the sellers and can change, so confirm the price, the availability, the delivery cost and the warranty with the seller before you pay.'],
-        ['How can I tell that a ' . $name . ' listing is genuine?', 'Ask for real photos or a video, check the seller\'s details, meet or inspect the item where possible, and avoid paying a large advance to someone you do not know. Use "Report this ad" if something looks wrong.'],
-    ];
-    if ($pack && !empty($pack['q'])) {
-        $qa[] = [$pack['q'], $pack['r']];
-    }
-    foreach ($qa as [$q, $a]) {
-        $h .= '<details><summary>' . e($q) . '</summary><p>' . e($a) . '</p></details>';
+    if ($tips) {
+        $h .= '<h2>How to check ' . e($name) . e($where) . ' before you buy</h2>';
+        if ($set && !empty($set['verbs'])) {
+            $h .= '<p>Buyers usually ' . e(natural_list($set['verbs'])) . ', in that order.</p>';
+        }
+        $h .= '<ol>';
+        foreach ($tips as $t) {
+            $h .= '<li>' . e($t) . '</li>';
+        }
+        $h .= '</ol>';
     }
 
-    /* ---- sell here ---- */
-    $h .= '<h2>Selling ' . e($name) . ' on SaleBari</h2>';
-    $h .= '<p>If you sell ' . e($name) . ', you can open a stall on SaleBari and reach buyers across Bangladesh. Add clear photos, an honest description, the price and your contact details, and keep your listing up to date so buyers see what is really available. <a href="' . e(base_path()) . '/sell/">Open your stall</a> or read the <a href="' . e(base_path()) . '/help/">Help Center</a> to see how it works.</p>';
+    /* ---- the question specific to this entity ---- */
+    if ($level >= 2 && $pack && !empty($pack['q'])) {
+        $h .= '<h2>' . e($pack['q']) . '</h2><p>' . e($pack['r']) . '</p>';
+    }
+
+    $b  = e(base_path());
+    $h .= '<p class="guide-note">Listings are posted by independent sellers; you agree price and delivery with the seller directly. <a href="' . $b . '/help/">How buying on SaleBari works</a> · <a href="' . $b . '/sell/">Sell ' . e($name) . ' on SaleBari</a></p>';
 
     return $h . '</section>';
 }
 
-/** Buying advice under a product, so a product with a short description still has a full page. */
+/** The entity-specific question of a category page, for FAQPage markup (only what is visible on the page). */
+function category_faq(array $cat): array
+{
+    $path = category_index()[(int) $cat['id']]['path'] ?? '';
+    $key2 = implode('/', array_slice(explode('/', $path), 0, 2));
+    $pack = category_packs()[$key2] ?? null;
+    return ((int) $cat['level'] >= 2 && $pack && !empty($pack['q'])) ? [[$pack['q'], $pack['r']]] : [];
+}
+
 function product_guide_html(array $p, ?array $category, ?array $stall, ?array $brand): string
 {
     $title = (string) $p['title_en'];

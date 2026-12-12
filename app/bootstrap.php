@@ -34,6 +34,7 @@ require APP_ROOT . '/app/security.php';
 require APP_ROOT . '/app/property_pages.php';
 require APP_ROOT . '/app/property_data.php';
 require APP_ROOT . '/app/guide_data.php';
+require APP_ROOT . '/app/category_attributes.php';
 require APP_ROOT . '/app/category_content.php';
 require APP_ROOT . '/app/page_content.php';
 

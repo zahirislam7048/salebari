@@ -164,11 +164,16 @@ $head = seo_meta([
         'prev'        => $pg['page'] > 1 ? $selfPath . ($pg['page'] > 2 ? '?page=' . ($pg['page'] - 1) : '') : null,
         'next'        => $pg['page'] < $pg['pages'] ? $selfPath . '?page=' . ($pg['page'] + 1) : null,
     ])
-    . ld_script(
+    . ld_script(...array_values(array_filter([
         ld_breadcrumb($crumbs),
         ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => $seoTitle, 'url' => abs_url($canonPath), 'description' => $descr,
-         'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => $total, 'itemListElement' => $ldItems]]
-    );
+         'about' => ['@type' => 'Thing', 'name' => $cat['name_en']],
+         'isPartOf' => ['@type' => 'WebSite', 'name' => 'SaleBari', 'url' => abs_url(base_path() . '/')],
+         'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => $total, 'itemListElement' => $ldItems]],
+        ($faq = category_faq($cat)) ? ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(function ($f) {
+            return ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]];
+        }, $faq)] : null,
+    ])));
 
 /* names for the EN / বাংলা toggle */
 $dict = [];
