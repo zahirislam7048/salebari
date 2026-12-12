@@ -519,7 +519,13 @@ function guide_pages(): array
             'tools' => ['flat-price-calculator', 'home-loan-emi-calculator'],
             'links' => ['flat:dhaka', 'land:dhaka', 'apartment:uttara', 'land:purbachal', 'size:5-katha-plot-for-sale', 'compare:uttara-purbachal'],
         ],
-    ];
+    ] + guide_pages_outer();
+}
+
+/** Section (category path) a guide belongs to; the property guides belong to Real Estate. */
+function guide_section(array $g): string
+{
+    return (string) ($g['section'] ?? 'real-estate');
 }
 
 /** Calculators. 'faq' entries are [q_en, a_en, q_bn, a_bn]. */
@@ -601,6 +607,11 @@ function guide_links(array $codes): array
             }
         } elseif ($kind === 'size' && isset(property_sizes()[$arg])) {
             $out[] = [property_size_url($arg), property_sizes()[$arg]['h1']];
+        } elseif ($kind === 'cat') {
+            $cat = find_category_by_path(explode('/', $arg));
+            if ($cat) {
+                $out[] = [category_url($cat), $cat['name_en'] . ' listings'];
+            }
         } elseif ($kind === 'compare') {
             [$x, $y] = array_pad(explode('-', $arg, 2), 2, '');
             if (property_place($x) && property_place($y)) {
@@ -616,7 +627,8 @@ function guide_all_chips(?string $exclude = null): array
 {
     $out = [];
     foreach (guide_pages() as $slug => $g) {
-        if ($slug !== $exclude) {
+        // property pages list the property guides only; other sections' guides are linked from their own categories
+        if ($slug !== $exclude && guide_section($g) === 'real-estate') {
             $out[] = [guide_url($slug), $g['h1'][0]];
         }
     }

@@ -26,6 +26,29 @@ function category_attribute_links(): array
             'Land type'     => ['/guides/flat-or-plot-which-to-buy/', 'Whether a flat or a plot suits you better'],
             'Title records' => ['/guides/land-records-and-deeds-bangladesh/', 'How khatian, deed and mutation prove ownership'],
         ],
+        'electronics/cooling-heating' => [
+            'AC capacity' => ['/guides/ac-tonnage-for-room-size/', 'How many tons of AC your room needs'],
+            'Compressor'  => ['/guides/ac-tonnage-for-room-size/#inverter', 'When an inverter AC uses less electricity'],
+        ],
+        'electronics/mobile' => [
+            'Registration' => ['/guides/check-phone-imei-bangladesh/', 'How to check a phone\'s IMEI with BTRC'],
+            'Condition'    => ['/guides/check-phone-imei-bangladesh/#by-condition', 'What to check for new, used and unofficial phones'],
+        ],
+        'car-bike/three-wheeler' => [
+            'Papers' => ['/guides/used-vehicle-papers-bangladesh/', 'Which papers prove a used vehicle can be sold'],
+        ],
+        'car-bike/commercial-vehicle' => [
+            'Papers' => ['/guides/used-vehicle-papers-bangladesh/', 'Which papers prove a used vehicle can be sold'],
+        ],
+        'agro/livestock' => [
+            'Age' => ['/guides/livestock-age-by-teeth/', 'How to tell an animal\'s age by its teeth'],
+        ],
+        'travels/umrah-package' => [
+            'Agency licence' => ['/guides/verify-hajj-umrah-agency/', 'How to check an agency\'s licence'],
+        ],
+        'travels/hajj-package' => [
+            'Agency licence' => ['/guides/verify-hajj-umrah-agency/', 'How to check an agency\'s licence'],
+        ],
         'real-estate/construction-material' => [
             'Grade' => ['/guides/apartment-construction-quality-and-safety/', 'How material grade affects a building\'s safety'],
         ],

@@ -496,16 +496,17 @@ function attribute_backlinks_html(string $guidePath): string
     $out = [];
     foreach (category_attribute_links() as $catPath => $rows) {
         foreach ($rows as $attr => [$url, $anchor]) {
-            if ($url !== $guidePath) {
+            if (strtok($url, '#') !== $guidePath) {
                 continue;
             }
             foreach (category_index() as $id => $v) {
                 if ($v['path'] === $catPath) {
-                    $out[] = '<a href="' . e(category_url($v['row'])) . '#compare">' . e(strtolower($attr)) . ' when comparing ' . e($v['row']['name_en']) . ' listings</a>';
+                    $out[] = '<a href="' . e(category_url($v['row'])) . '#compare">' . e(preg_match('/^[A-Z]{2}/', $attr) ? $attr : strtolower($attr)) . ' when comparing ' . e($v['row']['name_en']) . ' listings</a>';
                 }
             }
         }
     }
+    $out = array_values(array_unique($out));
     return $out ? '<p class="catalog-back">This explains the ' . natural_list($out) . '.</p>' : '';
 }
 

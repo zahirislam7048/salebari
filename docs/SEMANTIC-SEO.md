@@ -37,28 +37,33 @@ Text that is the same on every page (how buying works, how to sell) lives once o
 
 ## 5. Core and outer sections
 
-| Section | Pages | Role |
+| Section | Core (where buyers act) | Outer (why the checks are true) |
 |---|---|---|
-| Core | Category pages, category-in-city pages, product, stall, brand pages | Where buyers act; closest to revenue |
-| Core (deepest) | Property: flat / apartment / land by city, size, Dhaka area, comparisons | Highest-value purchases, most complete coverage |
-| Outer | Buying guides and calculators (`/guide/...`), Help, blog | Explain why the checks on core pages are true |
+| Real Estate | Category pages; flat / apartment / land by city, size and Dhaka area; comparisons | 10 guides, 3 calculators |
+| Electronics | Category and product pages | AC size for your room; checking a phone's IMEI |
+| Car & Bike | Category and product pages | Papers to check before buying a used vehicle |
+| Agro | Category and product pages | Age of cattle and goats by their teeth |
+| Travels | Category and product pages | Verifying a Hajj or Umrah agency |
+| Household, Jobs | Category and product pages | None yet |
 
-Link flow: outer → core (a guide links to the listings it explains), core → outer (a category page links
-to the guide that supports a check). Siblings link only where they are compared.
+Every outer guide belongs to one section (`'section'` in `app/guide_data_outer.php`), sits under that
+section in the breadcrumb and on the `/guides/` hub, links to the listings it explains, and is linked from
+the attribute row it explains. Property pages list only property guides, so other sections' guides do not
+drift into the property cluster.
 
-## 6. Coverage gaps (next pages to build, in this order)
+Publishing order: outer guides first for a section, then deepen its core pages, so each core
+recommendation has an outer page explaining why it is true.
 
-Property is the only vertical with outer pages. To make the other core sections believable, each needs a
-small outer layer, built from the attributes already in the tables:
+## 6. Coverage gaps (next, in this order)
 
-1. Electronics: AC tonnage by room size, inverter vs non-inverter AC, checking a phone's IMEI registration,
-   TV size by seating distance.
-2. Car & Bike: papers to check when buying a used vehicle, helmet sizing.
-3. Agro: judging an animal's age by its teeth, buying livestock for Eid.
-4. Travels: verifying a Hajj / Umrah agency licence, visa document checklist.
-5. Household: solid wood vs board furniture, choosing a mattress.
+1. Electronics: TV size by seating distance; refrigerator capacity by family size.
+2. Household: solid wood vs board furniture; choosing a mattress.
+3. Car & Bike: helmet sizing and safety marks.
+4. Travels: visa document checklist.
+5. Jobs: spotting a fake job offer (asks for money).
 
-One page per predicate + entity (e.g. *compare + inverter AC*), never one page per keyword variant.
+Each needs a brief in `docs/briefs/` first. One page per predicate + entity, never one page per keyword
+variant.
 
 ## 7. Rules for new pages
 
@@ -97,6 +102,9 @@ One layer on the same foundation, not a separate project:
 - No FAQ schema for questions the page does not show, and no promise of a citation or AI Overview spot.
 
 ## 10. Measuring
+
+See `docs/MEASUREMENT.md` for the cluster regexes and the monthly checks.
+
 
 Track by cluster in Search Console, not single keywords: unique queries per page and per category
 cluster, impressions across the cluster, and queries where the ranking URL keeps changing

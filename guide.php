@@ -11,8 +11,13 @@ $realEstate = find_category_by_path(['real-estate']);
 $updated = date('j F Y', max((int) filemtime(__DIR__ . '/app/guide_data.php'), 0));
 $updatedIso = date('Y-m-d', (int) filemtime(__DIR__ . '/app/guide_data.php'));
 
+/* a guide's breadcrumb runs through its own section (Real Estate for the property guides) */
+$secCat = $realEstate;
+if ($slug !== '' && isset($guides[$slug])) {
+    $secCat = find_category_by_path(explode('/', explode('/', guide_section($guides[$slug]))[0])) ?: $realEstate;
+}
 $crumbs = [['name' => 'Home', 'url' => base_path() . '/']];
-if ($realEstate) { $crumbs[] = ['name' => 'Real Estate', 'url' => category_url($realEstate)]; }
+if ($secCat) { $crumbs[] = ['name' => $secCat['name_en'], 'url' => category_url($secCat)]; }
 $crumbs[] = ['name' => 'Buying guides', 'url' => guide_url()];
 
 $disclaimer = ['This page is general information, not legal or financial advice. Rules, fees and rates change, so confirm the current position with the relevant authority, your bank or a lawyer.',
@@ -23,8 +28,8 @@ if ($slug === '') {
     $selfPath = guide_url();
     $reqPath  = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
     if ($reqPath !== $selfPath) { header('Location: ' . $selfPath, true, 301); exit; }
-    $title = "Flat and Land Buying Guides for Bangladesh $year — SaleBari";
-    $descr = 'Plain-language guides for buying a flat or land in Bangladesh: the buying steps, ready vs under-construction, land share, land records and deeds, home loans and buying from abroad, with calculators.';
+    $title = "Buying Guides for Bangladesh $year: Property, Electronics, Vehicles and More — SaleBari";
+    $descr = 'Plain-language buying guides for Bangladesh: buying a flat or land, AC size for your room, checking a phone\'s IMEI, used vehicle papers, livestock age and verifying a Hajj or Umrah agency, with calculators.';
     $head  = seo_meta(['title' => $title, 'description' => $descr, 'url' => $selfPath]) . ld_script(ld_breadcrumb(array_merge($crumbs, [])));
     site_header(str_replace(' — SaleBari', '', $title), $head, false);
     ?>
@@ -32,16 +37,19 @@ if ($slug === '') {
   <div class="wrap">
     <nav class="breadcrumb"><a href="<?= base_path() ?>/index.html" data-i18n="nav.home">Home</a><span class="breadcrumb-sep">›</span><?php if ($realEstate): ?><a href="<?= e(category_url($realEstate)) ?>">Real Estate</a><span class="breadcrumb-sep">›</span><?php endif; ?><span class="breadcrumb-current">Buying guides</span></nav>
     <div class="prop-hero">
-      <h1 class="listing-page-title"><?= $bi('Flat and Land Buying Guides', 'ফ্ল্যাট ও জমি কেনার গাইড') ?></h1>
+      <h1 class="listing-page-title"><?= $bi('Buying Guides', 'কেনাকাটার গাইড') ?></h1>
       <p><?= $bi('Short, plain-language guides on the questions buyers ask most, each focused on one topic, with calculators for land size and home-loan instalments.', 'ক্রেতারা সবচেয়ে বেশি যেসব প্রশ্ন করেন তার সংক্ষিপ্ত, সহজ ভাষার গাইড, প্রতিটি একটি বিষয়ে কেন্দ্রীভূত, সাথে জমির মাপ ও হোম লোন কিস্তির ক্যালকুলেটর।') ?></p>
     </div>
     <section class="prop-section">
-      <h2><?= $bi('Guides', 'গাইড') ?></h2>
+      <?php $groups = []; foreach ($guides as $gs => $g) { $groups[explode('/', guide_section($g))[0]][$gs] = $g; } ?>
+      <?php foreach ($groups as $top => $list): $tc = find_category_by_path([$top]); ?>
+      <h2><?= $top === 'real-estate' ? $bi('Flat and land guides', 'ফ্ল্যাট ও জমির গাইড') : e(($tc['name_en'] ?? ucfirst($top)) . ' guides') ?></h2>
       <div class="prop-grid">
-        <?php foreach ($guides as $gs => $g): ?>
+        <?php foreach ($list as $gs => $g): ?>
           <a class="prop-tile" href="<?= e(guide_url($gs)) ?>"><strong><?= $bi($g['h1'][0], $g['h1'][1]) ?></strong><small><?= e(mb_strimwidth($g['descr'], 0, 120, '…')) ?></small></a>
         <?php endforeach; ?>
       </div>
+      <?php endforeach; ?>
     </section>
     <section class="prop-section">
       <h2><?= $bi('Calculators', 'ক্যালকুলেটর') ?></h2>
@@ -92,7 +100,7 @@ site_header(str_replace(' — SaleBari', '', $title), $head, false);
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="<?= base_path() ?>/index.html" data-i18n="nav.home">Home</a><span class="breadcrumb-sep">›</span>
-      <?php if ($realEstate): ?><a href="<?= e(category_url($realEstate)) ?>">Real Estate</a><span class="breadcrumb-sep">›</span><?php endif; ?>
+      <?php if ($secCat): ?><a href="<?= e(category_url($secCat)) ?>"><?= e($secCat['name_en']) ?></a><span class="breadcrumb-sep">›</span><?php endif; ?>
       <a href="<?= e(guide_url()) ?>">Buying guides</a><span class="breadcrumb-sep">›</span>
       <span class="breadcrumb-current"><?= e($g['short'][0]) ?></span>
     </nav>
@@ -165,7 +173,11 @@ site_header(str_replace(' — SaleBari', '', $title), $head, false);
       <h2 class="catalog-subheading">Browse listings</h2>
       <?= attribute_backlinks_html(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '') ?>
       <?= property_chip_row(guide_links($g['links'])) ?>
+      <?php if (guide_section($g) === 'real-estate'): ?>
       <p class="catalog-back">← <a href="<?= e(guide_url()) ?>">All buying guides</a> · <a href="<?= e(property_url()) ?>">All property for sale</a></p>
+      <?php else: ?>
+      <p class="catalog-back">← <a href="<?= e(guide_url()) ?>">All buying guides</a><?php if ($secCat): ?> · <a href="<?= e(category_url($secCat)) ?>">All <?= e($secCat['name_en']) ?> listings</a><?php endif; ?></p>
+      <?php endif; ?>
     </section>
   </div>
 </section>
