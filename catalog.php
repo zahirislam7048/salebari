@@ -168,7 +168,8 @@ $head = seo_meta([
         ld_breadcrumb($crumbs),
         ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => $seoTitle, 'url' => abs_url($canonPath), 'description' => $descr,
          'about' => ['@type' => 'Thing', 'name' => $cat['name_en']],
-         'isPartOf' => ['@type' => 'WebSite', 'name' => 'SaleBari', 'url' => abs_url(base_path() . '/')],
+         'isPartOf' => ['@type' => 'WebSite', '@id' => abs_url('/#website'), 'name' => 'SaleBari', 'url' => abs_url(base_path() . '/')],
+         'publisher' => ld_org_ref(),
          'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => $total, 'itemListElement' => $ldItems]],
         ($faq = category_faq($cat)) ? ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(function ($f) {
             return ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]];

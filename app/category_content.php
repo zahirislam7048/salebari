@@ -440,10 +440,11 @@ function category_guide_html(array $cat, array $children, array $trail, ?string 
     /* ---- attributes and values ---- */
     if ($set) {
         $label = $level === 3 && $parent ? $parent['name_en'] : $name;
-        $h .= '<h2>What to compare in ' . e($name) . '</h2>';
-        if ($level === 3) {
-            $h .= '<p>' . e($name) . ' is compared on the same attributes as other ' . e($label) . ':</p>';
-        }
+        $h .= '<h2>What should you compare when buying ' . e($name) . '?</h2>';
+        $names = array_map(function ($r) { return strtolower($r[0]); }, $set['attrs']);
+        $h .= '<p>Compare ' . e($name) . ' on ' . e(natural_list($names)) . '.'
+            . ($level === 3 ? ' These are the same attributes used for all ' . e($label) . '.' : '')
+            . ' The table gives the values each one takes and why it matters.</p>';
         $h .= '<table class="attr-table"><thead><tr><th>Attribute</th><th>Values</th><th>Why it matters</th></tr></thead><tbody>';
         foreach ($set['attrs'] as [$a, $v, $why]) {
             $h .= '<tr><th scope="row">' . e($a) . '</th><td>' . e($v) . '</td><td>' . e($why) . '</td></tr>';
@@ -460,7 +461,7 @@ function category_guide_html(array $cat, array $children, array $trail, ?string 
         }
     }
     if ($tips) {
-        $h .= '<h2>How to check ' . e($name) . e($where) . ' before you buy</h2>';
+        $h .= '<h2>How do you check ' . e($name) . e($where) . ' before buying?</h2>';
         if ($set && !empty($set['verbs'])) {
             $h .= '<p>Buyers usually ' . e(natural_list($set['verbs'])) . ', in that order.</p>';
         }

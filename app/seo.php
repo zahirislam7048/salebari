@@ -87,11 +87,18 @@ function ld_breadcrumb(array $items): array
 }
 
 /** Organization + WebSite markup used on the homepage. */
+/** Reference to the one SaleBari Organization node, so every page resolves the same identity. */
+function ld_org_ref(): array
+{
+    return ['@type' => 'Organization', '@id' => abs_url('/#org'), 'name' => 'SaleBari'];
+}
+
 function ld_organization(): array
 {
     return [
         '@context' => 'https://schema.org',
         '@type'    => 'Organization',
+        '@id'      => abs_url('/#org'),
         'name'     => 'SaleBari',
         'url'      => abs_url(base_path() . '/'),
         'description' => 'SaleBari is an online marketplace in Bangladesh where independent sellers list property, vehicles, electronics, household goods, agro products, travel services and jobs, and buyers contact them directly by WhatsApp or phone.',

@@ -81,7 +81,7 @@ $faqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity'
 }, $g['faq'])];
 $articleLd = ['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $g['h1'][0], 'description' => $g['descr'], 'inLanguage' => 'en',
               'dateModified' => $updatedIso, 'mainEntityOfPage' => abs_url($selfPath),
-              'author' => ['@type' => 'Organization', 'name' => 'SaleBari'], 'publisher' => ['@type' => 'Organization', 'name' => 'SaleBari']];
+              'author' => ld_org_ref(), 'publisher' => ld_org_ref()];
 $crumbsHere = array_merge($crumbs, [['name' => $g['short'][0]]]);
 $head = seo_meta(['title' => $title, 'description' => $g['descr'], 'url' => $selfPath, 'type' => 'article'])
       . ld_script(ld_breadcrumb($crumbsHere), $articleLd, $faqLd);

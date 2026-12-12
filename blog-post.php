@@ -17,8 +17,8 @@ if ($post) {
     $postLd = ['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $post['title_en'], 'description' => $pageDesc,
         'mainEntityOfPage' => abs_url($postUrl), 'datePublished' => date('c', strtotime((string) ($post['published_at'] ?: $post['created_at']))),
         'image' => $post['cover_image'] ? [abs_url(asset($post['cover_image']))] : [abs_url('/assets/og-default.png')],
-        'author' => ['@type' => 'Organization', 'name' => 'SaleBari'],
-        'publisher' => ['@type' => 'Organization', 'name' => 'SaleBari', 'logo' => ['@type' => 'ImageObject', 'url' => abs_url('/assets/og-default.png')]]];
+        'author' => ld_org_ref(),
+        'publisher' => ld_org_ref() + ['logo' => ['@type' => 'ImageObject', 'url' => abs_url('/assets/og-default.png')]]];
 }
 ?><!DOCTYPE html>
 <html lang="en">

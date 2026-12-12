@@ -69,7 +69,20 @@ One page per predicate + entity (e.g. *compare + inverter AC*), never one page p
 - Schema only for what is visible on the page.
 - No word-count targets; length comes from attributes covered.
 
-## 8. Measuring
+## 8. AI search (AEO / GEO / AI Overviews / LLMs)
+
+One layer on the same foundation, not a separate project:
+
+- Passages: headings are questions and the first sentence under each answers it (category pages do this).
+- Identity: every page points to one Organization node, `https://salebari.com/#org` (`ld_org_ref()`); the
+  homepage and `ld_organization()` carry the same name, description, logo and sameAs.
+- Consistent facts: a stated value (for example 1 katha = 720 sqft) must read the same on every page.
+- Crawlers: robots.txt allows all crawlers, including AI ones. Keep it that way unless a decision says otherwise.
+- Corroboration (off-site, not code): keep the Facebook and LinkedIn pages, Google Business Profile and
+  directory listings using the same name, description, phone numbers and address.
+- No FAQ schema for questions the page does not show, and no promise of a citation or AI Overview spot.
+
+## 9. Measuring
 
 Track by cluster in Search Console, not single keywords: unique queries per page and per category
 cluster, impressions across the cluster, and queries where the ranking URL keeps changing
