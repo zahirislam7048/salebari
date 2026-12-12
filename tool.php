@@ -238,6 +238,7 @@ site_header(str_replace(' — SaleBari', '', $title), $head, false);
       <?php $rel = []; foreach ($t['related'] as $rs) { $rel[] = [guide_url($rs), $guides[$rs]['h1'][0]]; } ?>
       <?= property_chip_row($rel) ?>
       <h2 class="catalog-subheading">Browse listings</h2>
+      <?= attribute_backlinks_html(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '') ?>
       <?= property_chip_row(guide_links($t['links'])) ?>
       <h2 class="catalog-subheading">More tools</h2>
       <?= property_chip_row(array_values(array_filter(guide_all_chips($slug), function ($c) use ($tools) { return strpos($c[0], '/tools/') !== false; }))) ?>

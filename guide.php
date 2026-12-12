@@ -163,6 +163,7 @@ site_header(str_replace(' — SaleBari', '', $title), $head, false);
       <?php $rel = []; foreach ($g['related'] as $rs) { $rel[] = [guide_url($rs), $guides[$rs]['h1'][0]]; } ?>
       <?= property_chip_row($rel) ?>
       <h2 class="catalog-subheading">Browse listings</h2>
+      <?= attribute_backlinks_html(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '') ?>
       <?= property_chip_row(guide_links($g['links'])) ?>
       <p class="catalog-back">← <a href="<?= e(guide_url()) ?>">All buying guides</a> · <a href="<?= e(property_url()) ?>">All property for sale</a></p>
     </section>

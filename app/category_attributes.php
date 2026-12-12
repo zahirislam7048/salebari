@@ -9,6 +9,29 @@
    Facts only: no prices, no brand rankings, no statistics that go stale. Units and standards that are
    stable (katha in square feet, AC tonnage, TV resolution) are stated as values. */
 
+/* Core -> outer links: the guide or tool that explains why an attribute matters, attached to that attribute's
+   row. The anchor states the relationship, so the link says why the two pages belong together.
+   Keyed by sub category path, then attribute name. */
+function category_attribute_links(): array
+{
+    return [
+        'real-estate/apartment' => [
+            'Size'            => ['/guides/land-share-and-super-built-up-area/', 'How super built-up area differs from net area'],
+            'Readiness'       => ['/guides/ready-vs-under-construction-flats/', 'When an under-construction flat is worth the risk'],
+            'Legal documents' => ['/guides/land-records-and-deeds-bangladesh/', 'Which land records prove a flat\'s title'],
+            'Bedrooms and baths' => ['/tools/flat-price-calculator/', 'Estimate a flat\'s price from its size and area'],
+        ],
+        'real-estate/land' => [
+            'Size unit'     => ['/tools/land-size-converter/', 'Convert katha, decimal and bigha to square feet'],
+            'Land type'     => ['/guides/flat-or-plot-which-to-buy/', 'Whether a flat or a plot suits you better'],
+            'Title records' => ['/guides/land-records-and-deeds-bangladesh/', 'How khatian, deed and mutation prove ownership'],
+        ],
+        'real-estate/construction-material' => [
+            'Grade' => ['/guides/apartment-construction-quality-and-safety/', 'How material grade affects a building\'s safety'],
+        ],
+    ];
+}
+
 function category_attribute_sets(): array
 {
     return [

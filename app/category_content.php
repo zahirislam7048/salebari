@@ -440,14 +440,16 @@ function category_guide_html(array $cat, array $children, array $trail, ?string 
     /* ---- attributes and values ---- */
     if ($set) {
         $label = $level === 3 && $parent ? $parent['name_en'] : $name;
-        $h .= '<h2>What should you compare when buying ' . e($name) . '?</h2>';
+        $h .= '<h2 id="compare">What should you compare when buying ' . e($name) . '?</h2>';
         $names = array_map(function ($r) { return strtolower($r[0]); }, $set['attrs']);
         $h .= '<p>Compare ' . e($name) . ' on ' . e(natural_list($names)) . '.'
             . ($level === 3 ? ' These are the same attributes used for all ' . e($label) . '.' : '')
             . ' The table gives the values each one takes and why it matters.</p>';
+        $alinks = category_attribute_links()[$key2] ?? [];
         $h .= '<table class="attr-table"><thead><tr><th>Attribute</th><th>Values</th><th>Why it matters</th></tr></thead><tbody>';
         foreach ($set['attrs'] as [$a, $v, $why]) {
-            $h .= '<tr><th scope="row">' . e($a) . '</th><td>' . e($v) . '</td><td>' . e($why) . '</td></tr>';
+            $more = isset($alinks[$a]) ? ' <a href="' . e(base_path() . $alinks[$a][0]) . '">' . e($alinks[$a][1]) . '</a>' : '';
+            $h .= '<tr><th scope="row">' . e($a) . '</th><td>' . e($v) . '</td><td>' . e($why) . $more . '</td></tr>';
         }
         $h .= '</tbody></table>';
     }
@@ -481,6 +483,30 @@ function category_guide_html(array $cat, array $children, array $trail, ?string 
     $h .= '<p class="guide-note">Listings are posted by independent sellers; you agree price and delivery with the seller directly. <a href="' . $b . '/help/">How buying on SaleBari works</a> · <a href="' . $b . '/sell/">Sell ' . e($name) . ' on SaleBari</a></p>';
 
     return $h . '</section>';
+}
+
+/** Outer -> core: on a guide or tool, the category pages whose attribute it explains, so the link
+    between the two pages is declared from both ends. Returns '' when the page explains no attribute. */
+function attribute_backlinks_html(string $guidePath): string
+{
+    $bp = base_path();
+    if ($bp !== '' && strpos($guidePath, $bp) === 0) {
+        $guidePath = substr($guidePath, strlen($bp));
+    }
+    $out = [];
+    foreach (category_attribute_links() as $catPath => $rows) {
+        foreach ($rows as $attr => [$url, $anchor]) {
+            if ($url !== $guidePath) {
+                continue;
+            }
+            foreach (category_index() as $id => $v) {
+                if ($v['path'] === $catPath) {
+                    $out[] = '<a href="' . e(category_url($v['row'])) . '#compare">' . e(strtolower($attr)) . ' when comparing ' . e($v['row']['name_en']) . ' listings</a>';
+                }
+            }
+        }
+    }
+    return $out ? '<p class="catalog-back">This explains the ' . natural_list($out) . '.</p>' : '';
 }
 
 /** The entity-specific question of a category page, for FAQPage markup (only what is visible on the page). */
@@ -530,7 +556,11 @@ function product_guide_html(array $p, ?array $category, ?array $stall, ?array $b
         $h .= '<details><summary>' . e($q) . '</summary><p>' . e($a) . '</p></details>';
     }
     if ($category) {
-        $h .= '<p>See more in <a href="' . e(category_url($category)) . '">' . e($cname) . '</a> or <a href="' . e(base_path()) . '/help/">read the Help Center</a> for answers about buying on SaleBari.</p>';
+        $key2 = implode('/', array_slice($parts, 0, 2));
+        $cmp  = isset(category_attribute_sets()[$key2])
+            ? ' Compare it with other listings using <a href="' . e(category_url($category)) . '#compare">what to compare when buying ' . e($cname) . '</a>.'
+            : '';
+        $h .= '<p>This listing is one of the <a href="' . e(category_url($category)) . '">' . e($cname) . ' listings on SaleBari</a>.' . $cmp . ' <a href="' . e(base_path()) . '/help/">How buying on SaleBari works</a>.</p>';
     }
     return $h . '</section>';
 }

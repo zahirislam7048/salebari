@@ -69,7 +69,21 @@ One page per predicate + entity (e.g. *compare + inverter AC*), never one page p
 - Schema only for what is visible on the page.
 - No word-count targets; length comes from attributes covered.
 
-## 8. AI search (AEO / GEO / AI Overviews / LLMs)
+## 8. Internal link network
+
+- Parent -> child: main category pages list their sections in a table, each with what it covers.
+- Child -> parent: a sub sub category names its parent in the definition sentence; a product links to its
+  category and to that category's comparison (`#compare`).
+- Core -> outer: an attribute row links to the guide or tool that explains it
+  (`category_attribute_links()`), with an anchor that states the relationship.
+- Outer -> core: that guide or tool links back to the attribute it explains (`attribute_backlinks_html()`),
+  so each relationship is declared from both ends.
+- Open decision: the header menu (about 280 links) and footer (about 125) are on every page, so about 95% of
+  each page's links are the same everywhere. Trimming the menu to main and sub categories (leaves reached
+  from their sub category page) would make contextual links count for more. Not changed yet: it is a
+  navigation change and needs the owner's decision.
+
+## 9. AI search (AEO / GEO / AI Overviews / LLMs)
 
 One layer on the same foundation, not a separate project:
 
@@ -82,7 +96,7 @@ One layer on the same foundation, not a separate project:
   directory listings using the same name, description, phone numbers and address.
 - No FAQ schema for questions the page does not show, and no promise of a citation or AI Overview spot.
 
-## 9. Measuring
+## 10. Measuring
 
 Track by cluster in Search Console, not single keywords: unique queries per page and per category
 cluster, impressions across the cluster, and queries where the ranking URL keeps changing
