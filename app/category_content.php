@@ -561,6 +561,14 @@ function product_guide_html(array $p, ?array $category, ?array $stall, ?array $b
         $cmp  = isset(category_attribute_sets()[$key2])
             ? ' Compare it with other listings using <a href="' . e(category_url($category)) . '#compare">what to compare when buying ' . e($cname) . '</a>.'
             : '';
+        // core -> outer: the guides that explain what this category is compared on
+        $gl = [];
+        foreach (category_attribute_links()[$key2] ?? [] as $attr => [$url, $anchor]) {
+            $gl[strtok($url, '#')] ??= '<a href="' . e(base_path() . $url) . '">' . e($anchor) . '</a>';
+        }
+        if ($gl) {
+            $h .= '<p>Before you buy: ' . implode(' · ', array_values($gl)) . '.</p>';
+        }
         $h .= '<p>This listing is one of the <a href="' . e(category_url($category)) . '">' . e($cname) . ' listings on SaleBari</a>.' . $cmp . ' <a href="' . e(base_path()) . '/help/">How buying on SaleBari works</a>.</p>';
     }
     return $h . '</section>';

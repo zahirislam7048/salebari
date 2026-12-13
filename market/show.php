@@ -278,7 +278,7 @@ if ($mall) {
       <a href="<?= base_path() ?>/market/list/" data-i18n="footer.shoppingMall">Shopping Mall</a>
       <a href="<?= base_path() ?>/index.html#deals" data-i18n="deals.tag">Today's Deals</a>
       <a href="<?= base_path() ?>/real-estate/" data-i18n="cat.realestate">Real Estate</a>
-      <a href="<?= base_path() ?>/market/list/" data-i18n="footer.brands">Brands</a>
+      <a href="<?= base_path() ?>/brand/list/" data-i18n="footer.brands">Brands</a>
       <a href="<?= base_path() ?>/blog.php" data-i18n="footer.blog">Blog</a>
     </div>
     <div class="footer-col">
