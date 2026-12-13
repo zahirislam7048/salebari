@@ -22,10 +22,21 @@ if (is_post()) {
     foreach (category_index() as $cid => $c) {
         $byPath[$c['path']] = $c['row'];
     }
-    $report = ['added' => [], 'skipped' => [], 'missing' => []];
-    foreach (stockout_products() as $path => [$en, $bn, $price]) {
+    $report = ['added' => [], 'images' => [], 'skipped' => [], 'missing' => []];
+    foreach (stockout_products() as $path => [$en, $bn, $price, $img]) {
         $cat = $byPath[$path] ?? null;
         if (!$cat) { $report['missing'][] = $path; continue; }
+        // already imported earlier without a picture: just add the picture
+        $prev = row("SELECT id, images FROM products WHERE category_id = ? AND stall_id = ? AND title_en = ?", [$cat['id'], $stallId, $en]);
+        if ($prev) {
+            if ((json_decode((string) $prev['images'], true) ?: []) === []) {
+                update('products', ['images' => json_encode([$img])], 'id = ?', [$prev['id']]);
+                $report['images'][] = $path;
+            } else {
+                $report['skipped'][] = $path;
+            }
+            continue;
+        }
         if ((int) scalar("SELECT COUNT(*) FROM products WHERE category_id = ? AND status = 'active'", [$cat['id']]) > 0) {
             $report['skipped'][] = $path; continue;
         }
@@ -36,7 +47,7 @@ if (is_post()) {
             'description_bn' => $bn . ' — এই মুহূর্তে SaleBari-তে স্টকে নেই। কবে আসবে জানতে WhatsApp-এ মেসেজ দিন।',
             'price_display' => $price, 'price_num' => price_to_number($price),
             'condition_type' => null, 'city' => 'Dhaka',
-            'stock_status' => 'out', 'stock_qty' => 0, 'specs' => null, 'status' => 'active', 'images' => '[]',
+            'stock_status' => 'out', 'stock_qty' => 0, 'specs' => null, 'status' => 'active', 'images' => json_encode([$img]),
             'slug' => unique_slug('products', slugify($en)),
             'sort_order' => (int) scalar('SELECT COUNT(*) FROM products'), 'created_at' => now(),
         ]);
@@ -50,7 +61,7 @@ admin_header('Import out-of-stock products');
 <h1>Import out-of-stock products</h1>
 <p>Adds one out-of-stock product (SaleBari stall) to each of <?= count(stockout_products()) ?> leaf categories that have no active product yet.</p>
 <?php if ($report): ?>
-  <p><strong>Added:</strong> <?= count($report['added']) ?> · <strong>Skipped (already had a product):</strong> <?= count($report['skipped']) ?> · <strong>Category not found:</strong> <?= count($report['missing']) ?></p>
+  <p><strong>Added:</strong> <?= count($report['added']) ?> · <strong>Pictures added:</strong> <?= count($report['images']) ?> · <strong>Skipped (already had a product):</strong> <?= count($report['skipped']) ?> · <strong>Category not found:</strong> <?= count($report['missing']) ?></p>
   <?php if ($report['missing']): ?><pre><?= e(implode("\n", $report['missing'])) ?></pre><?php endif; ?>
 <?php else: ?>
   <form method="post"><?= csrf_field() ?><button type="submit">Run import</button></form>
