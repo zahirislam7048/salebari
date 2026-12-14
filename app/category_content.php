@@ -415,6 +415,9 @@ function category_guide_html(array $cat, array $children, array $trail, ?string 
     $h .= '<h2>What is ' . e($name) . '?</h2>';
     if ($level === 1) {
         $h .= '<p>' . e($topOv[$top] ?? ($name . ' is a main category of listings from sellers across Bangladesh.')) . '</p>';
+        if ($top === 'jobs' && !$cityName) {
+            $h .= '<p>Before you apply, read <a href="' . e(base_path() . '/guides/spotting-a-fake-job-offer/') . '">how to spot a fake job offer that asks for money</a>.</p>';
+        }
     } elseif ($level === 2) {
         $h .= '<p>' . e($pack['a'] ?? ($name . ' is a section of ' . ($parent['name_en'] ?? 'SaleBari') . '.')) . '</p>';
     } else {

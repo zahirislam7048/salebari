@@ -39,4 +39,4 @@ the baseline and with the month before; do not judge a new outer guide in its fi
 
 - Attribute coverage: every sub category has an attribute table (45 / 45).
 - Outer coverage: sub categories with at least one guide linked from an attribute row
-  (`category_attribute_links()`): currently 16 of 45 (see `TOPICAL-MAP.md`). Each new guide should raise this number.
+  (`category_attribute_links()`): currently 45 of 45, plus Jobs (see `TOPICAL-MAP.md`). Each new guide should raise this number.

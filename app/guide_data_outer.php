@@ -10,7 +10,7 @@
 
 function guide_pages_outer(): array
 {
-    return [
+    return array_merge([
 
         /* ------------------------------------------------------------------ */
         'ac-tonnage-for-room-size' => [
@@ -448,5 +448,5 @@ function guide_pages_outer(): array
             'tools' => [],
             'links' => ['cat:car-bike/bike-accessories', 'cat:car-bike/accessories'],
         ],
-    ];
+    ], guide_pages_outer2());
 }

@@ -15,6 +15,102 @@
 function category_attribute_links(): array
 {
     return [
+        'real-estate/commercial-space' => [
+            'Approved use' => ['/guides/renting-a-shop-or-office/', 'Check the space is approved for commercial use'],
+            'Running costs' => ['/guides/renting-a-shop-or-office/#costs', 'Advance, service charge and utilities'],
+        ],
+        'real-estate/sanitary' => [
+            'Drain outlet' => ['/guides/commode-and-basin-buying-guide/#traps', 'S-trap or P-trap'],
+            'Flush type' => ['/guides/commode-and-basin-buying-guide/#flush', 'Dual or single flush'],
+        ],
+        'electronics/mobile-accessories' => [
+            'Port and standard' => ['/guides/fast-charging-and-fake-chargers/#standards', 'Which fast charging standard your phone uses'],
+            'Originality' => ['/guides/fast-charging-and-fake-chargers/#fake', 'How to spot a fake charger'],
+        ],
+        'electronics/camera-photo' => [
+            'Sensor size' => ['/guides/buying-a-used-camera/#sensor', 'What sensor size means'],
+            'Shutter count (used)' => ['/guides/buying-a-used-camera/', 'Checking shutter count on a used camera'],
+        ],
+        'electronics/camera-accessories' => [
+            'Memory card speed' => ['/guides/memory-card-speed-classes/', 'What U3, V30 and A2 mean'],
+        ],
+        'electronics/home-stage-audio' => [
+            'Power output' => ['/guides/speaker-power-rms-vs-peak/', 'RMS vs peak watts'],
+        ],
+        'electronics/telephony' => [
+            'Extensions' => ['/guides/pabx-for-small-office/', 'Lines and extensions for an office'],
+        ],
+        'electronics/portable-media' => [
+            'Water resistance' => ['/guides/water-resistance-ip-ratings/', 'IPX4 to IP68 explained'],
+        ],
+        'electronics/radio' => [
+            'Bands' => ['/guides/radio-bands-fm-am-shortwave/', 'FM, AM and shortwave'],
+        ],
+        'car-bike/accessories' => [
+            'Engine oil grade' => ['/guides/engine-oil-grades-explained/', 'What 10W-40 means'],
+        ],
+        'car-bike/rental' => [
+            'What is included' => ['/guides/renting-a-car-or-pickup/#included', 'What the rental price includes'],
+        ],
+        'agro/fish' => [
+            'Freshness or health' => ['/guides/how-to-tell-fresh-fish/', 'Telling fresh fish from stale'],
+        ],
+        'agro/poultry' => [
+            'Vaccination' => ['/guides/poultry-vaccination-schedule/', 'Vaccination schedule'],
+        ],
+        'agro/birds' => [
+            'Legal status' => ['/guides/legal-birds-to-keep-bangladesh/', 'Which birds are legal to sell'],
+        ],
+        'travels/visa-processing' => [
+            'Documents' => ['/guides/visa-document-checklist/', 'Visa document checklist'],
+        ],
+        'travels/air-ticket' => [
+            'Fare rules' => ['/guides/air-ticket-fare-rules/#fare-types', 'Refund and date change rules'],
+            'Baggage' => ['/guides/air-ticket-fare-rules/#baggage', 'Checked and cabin baggage'],
+        ],
+        'travels/tour-package' => [
+            'Inclusions' => ['/guides/what-a-tour-package-includes/', 'What a package should include'],
+        ],
+        'travels/hotel-booking' => [
+            'Meal plan' => ['/guides/hotel-meal-plans-and-cancellation/#meal-plans', 'Meal plan codes'],
+            'Cancellation' => ['/guides/hotel-meal-plans-and-cancellation/#cancellation', 'Cancellation terms'],
+        ],
+        'travels/bus-ticket' => [
+            'Coach type' => ['/guides/ac-non-ac-and-sleeper-coaches/', 'AC, non-AC and sleeper coaches'],
+        ],
+        'travels/train-ticket' => [
+            'Seat class' => ['/guides/bangladesh-railway-seat-classes/', 'Train seat classes'],
+        ],
+        'travels/saint-martin-ship-ticket' => [
+            'Season' => ['/guides/saint-martin-season-and-ship-rules/', 'Season and ship rules'],
+        ],
+        'travels/doctor-appointment' => [
+            'Paperwork' => ['/guides/india-treatment-paperwork/', 'Paperwork for treatment in India'],
+        ],
+        'household/kitchenware' => [
+            'Material' => ['/guides/cookware-material-for-your-stove/#materials', 'Non-stick, steel or cast iron'],
+            'Stove compatibility' => ['/guides/cookware-material-for-your-stove/', 'Which pans work on induction'],
+        ],
+        'household/decoration' => [
+            'Material' => ['/guides/choosing-floor-tiles/', 'Choosing floor tiles'],
+        ],
+        'household/furniture-accessories' => [
+            'Size and fitting' => ['/guides/drawer-channels-and-hinges/', 'Drawer channel sizes and hinges'],
+        ],
+        'household/cleaner' => [
+            'Surface' => ['/guides/which-cleaner-for-which-surface/#surfaces', 'Which cleaner for which surface'],
+            'Active ingredient' => ['/guides/which-cleaner-for-which-surface/#safety', 'Chemicals never to mix'],
+        ],
+        'household/pest-control' => [
+            'Method' => ['/guides/termite-and-cockroach-control/#methods', 'Which method for which pest'],
+            'Safety' => ['/guides/termite-and-cockroach-control/#service', 'Safety with pest control'],
+        ],
+        'household/stationery-craft' => [
+            'Paper weight and size' => ['/guides/paper-gsm-and-sizes/', 'Paper GSM and sizes'],
+        ],
+        'household/bathroom-accessories' => [
+            'Material' => ['/guides/bathroom-fittings-steel-grades/', 'Steel grades and rust'],
+        ],
         'electronics/tv-video' => [
             'Screen size' => ['/guides/tv-size-by-viewing-distance/', 'Which TV size fits your seating distance'],
             'Resolution'  => ['/guides/tv-size-by-viewing-distance/#resolution', 'Why 4K allows a bigger screen at the same distance'],
