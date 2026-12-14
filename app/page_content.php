@@ -257,3 +257,48 @@ function track_guide_html(): string
     $h .= '<p>Need help? Message us on WhatsApp from the contact details in the footer, or visit the <a href="' . e(base_path()) . '/help/">Help Center</a>.</p>';
     return pg_wrap($h);
 }
+
+/** Buying guides shown below blog posts and the blog list: the guides whose titles share the most
+    words with $text, topped up with guides from different sections so every post links out to guides. */
+function blog_guides_html(string $text, int $n = 6): string
+{
+    $guides = guide_pages();
+    $hay    = ' ' . strtolower(strip_tags($text)) . ' ';
+    $stop   = ['what', 'which', 'your', 'with', 'from', 'that', 'this', 'how', 'and', 'for', 'the', 'buying', 'guide', 'choose', 'explained', 'bangladesh', 'does', 'need', 'should'];
+    $score  = [];
+    foreach ($guides as $slug => $g) {
+        $s = 0;
+        foreach (array_unique(preg_split('/[^a-z0-9]+/', strtolower($g['title'] . ' ' . $g['short'][0]))) as $w) {
+            if (strlen($w) > 3 && !in_array($w, $stop, true)) {
+                $s += substr_count($hay, ' ' . $w) ? 1 : 0;
+            }
+        }
+        $score[$slug] = $s;
+    }
+    arsort($score);
+    $pick = [];
+    foreach ($score as $slug => $s) {
+        if ($s > 0 && count($pick) < $n) {
+            $pick[$slug] = true;
+        }
+    }
+    $seen = [];
+    foreach ($pick as $slug => $_) {
+        $seen[explode('/', guide_section($guides[$slug]))[0]] = true;
+    }
+    foreach ($guides as $slug => $g) {
+        $top = explode('/', guide_section($g))[0];
+        if (count($pick) >= $n) {
+            break;
+        }
+        if (!isset($pick[$slug]) && !isset($seen[$top])) {
+            $pick[$slug] = true;
+            $seen[$top] = true;
+        }
+    }
+    $h = '<h2>Buying guides</h2><div class="chip-row">';
+    foreach (array_keys($pick) as $slug) {
+        $h .= '<a class="chip" href="' . e(guide_url($slug)) . '">' . e($guides[$slug]['short'][0]) . '</a>';
+    }
+    return $h . '<a class="chip" href="' . e(guide_url()) . '">All guides →</a></div>';
+}

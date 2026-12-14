@@ -230,6 +230,7 @@
     'market.otherCity': { en: 'Other', bn: 'অন্যান্য' },
     'footer.giftCards': { en: 'Gift cards', bn: 'গিফট কার্ড' },
     'footer.blog': { en: 'Blog', bn: 'ব্লগ' },
+    'footer.guides': { en: 'Guides', bn: 'গাইড' },
     'footer.brands': { en: 'Brands', bn: 'ব্র্যান্ড' },
     'footer.forSellers': { en: 'For Sellers', bn: 'বিক্রেতাদের জন্য' },
     'footer.startSelling': { en: 'Start selling', bn: 'বিক্রি শুরু করুন' },
