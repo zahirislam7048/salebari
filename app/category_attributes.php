@@ -15,6 +15,28 @@
 function category_attribute_links(): array
 {
     return [
+        'electronics/tv-video' => [
+            'Screen size' => ['/guides/tv-size-by-viewing-distance/', 'Which TV size fits your seating distance'],
+            'Resolution'  => ['/guides/tv-size-by-viewing-distance/#resolution', 'Why 4K allows a bigger screen at the same distance'],
+        ],
+        'electronics/home-appliance' => [
+            'Capacity' => ['/guides/refrigerator-size-for-family/', 'How many litres of fridge a family needs'],
+        ],
+        'household/furniture' => [
+            'Material' => ['/guides/solid-wood-vs-board-furniture/', 'How solid wood compares with board'],
+        ],
+        'household/office-furniture' => [
+            'Material' => ['/guides/solid-wood-vs-board-furniture/', 'How solid wood compares with board'],
+        ],
+        'household/bedding' => [
+            'Size'     => ['/guides/how-to-choose-a-mattress/#sizes', 'Common mattress sizes'],
+            'Material' => ['/guides/how-to-choose-a-mattress/#materials', 'Coir, foam or spring in hot weather'],
+            'Firmness' => ['/guides/how-to-choose-a-mattress/#firmness', 'How firm a mattress should be for how you sleep'],
+        ],
+        'car-bike/bike-accessories' => [
+            'Helmet type' => ['/guides/motorcycle-helmet-size-and-safety/#types', 'Full face, modular or open face'],
+            'Helmet size' => ['/guides/motorcycle-helmet-size-and-safety/', 'How to measure your head for a helmet'],
+        ],
         'real-estate/apartment' => [
             'Size'            => ['/guides/land-share-and-super-built-up-area/', 'How super built-up area differs from net area'],
             'Readiness'       => ['/guides/ready-vs-under-construction-flats/', 'When an under-construction flat is worth the risk'],
