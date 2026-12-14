@@ -191,6 +191,7 @@ $total = count($brands);
       <a href="<?= base_path() ?>/real-estate/" data-i18n="cat.realestate">Real Estate</a>
       <a href="./" data-i18n="footer.brands">Brands</a>
       <a href="../../blog.php" data-i18n="footer.blog">Blog</a>
+      <a href="../../guides/" data-i18n="footer.guides">Guides</a>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer.forSellers">For Sellers</h4>
@@ -239,7 +240,7 @@ $total = count($brands);
 <script src="../../api/category-urls.php"></script>
 <script src="../../js/nav-data.js?v=4"></script>
 <script src="../../js/catalog-data.js?v=4"></script>
-<script src="../../js/main.js?v=9"></script>
+<script src="../../js/main.js?v=10"></script>
 <script src="../../api/tracking-config.php"></script>
 <script src="../../js/tracking.js?v=1"></script>
 </body>

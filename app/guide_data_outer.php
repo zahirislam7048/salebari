@@ -10,7 +10,7 @@
 
 function guide_pages_outer(): array
 {
-    return [
+    return array_merge([
 
         /* ------------------------------------------------------------------ */
         'ac-tonnage-for-room-size' => [
@@ -139,7 +139,7 @@ function guide_pages_outer(): array
                 ['Is a photocopy of the registration enough?', 'No. See the original papers, and check the details with BRTA, before you pay.', 'রেজিস্ট্রেশনের ফটোকপি কি যথেষ্ট?', 'না। টাকা দেওয়ার আগে আসল কাগজ দেখুন এবং BRTA-তে তথ্য যাচাই করুন।'],
                 ['Who is responsible for the vehicle before the transfer is done?', 'The person BRTA records as the owner. Complete the transfer promptly so fines and liability move to you only from that date.', 'হস্তান্তর শেষ হওয়ার আগে গাড়ির দায় কার?', 'BRTA যাকে মালিক হিসেবে লিপিবদ্ধ রেখেছে তার। দ্রুত হস্তান্তর শেষ করুন, যাতে জরিমানা ও দায় সেই তারিখ থেকেই আপনার হয়।'],
             ],
-            'related' => [],
+            'related' => ['engine-oil-grades-explained', 'renting-a-car-or-pickup'],
             'tools' => [],
             'links' => ['cat:car-bike/three-wheeler', 'cat:car-bike/commercial-vehicle', 'cat:car-bike/bike-accessories'],
         ],
@@ -188,7 +188,7 @@ function guide_pages_outer(): array
                 ['Is age by teeth exact?', 'No. Breed, feed and health shift the timing by months, so treat the tables as a guide and ask the seller for the birth record if there is one.', 'দাঁত দেখে বয়স কি নিখুঁত?', 'না। জাত, খাবার ও স্বাস্থ্যের কারণে সময় কয়েক মাস এদিক-ওদিক হয়, তাই টেবিলকে নির্দেশনা হিসেবে ধরুন আর থাকলে বিক্রেতার কাছে জন্মের রেকর্ড চান।'],
                 ['Should a vet check an expensive animal?', 'Yes. A vet can confirm health, pregnancy and signs of growth drugs before you pay.', 'দামি পশু কি ভেটেরিনারি ডাক্তার দিয়ে দেখানো উচিত?', 'হ্যাঁ। টাকা দেওয়ার আগে ডাক্তার স্বাস্থ্য, গর্ভাবস্থা ও গ্রোথ ওষুধের লক্ষণ নিশ্চিত করতে পারেন।'],
             ],
-            'related' => [],
+            'related' => ['poultry-vaccination-schedule', 'how-to-tell-fresh-fish'],
             'tools' => [],
             'links' => ['cat:agro/livestock'],
         ],
@@ -229,9 +229,224 @@ function guide_pages_outer(): array
                 ['Why do Umrah package prices differ so much?', 'Mostly because of the hotel\'s distance from the Haram, the number of people per room, the season (Ramadan costs more) and the flight. Compare packages only on the same inclusions.', 'উমরাহ প্যাকেজের দামে এত পার্থক্য কেন?', 'মূলত হারাম থেকে হোটেলের দূরত্ব, রুমপ্রতি মানুষের সংখ্যা, মৌসুম (রমজানে দাম বেশি) আর ফ্লাইটের কারণে। একই সুবিধার ভিত্তিতেই প্যাকেজ তুলনা করুন।'],
                 ['What if the agency cancels after I pay?', 'Your written agreement and bank receipts are your proof. If the agency does not refund, you can complain to the Ministry of Religious Affairs about a licensed agency.', 'টাকা দেওয়ার পর এজেন্সি বাতিল করলে কী করব?', 'আপনার লিখিত চুক্তি ও ব্যাংক রসিদই প্রমাণ। এজেন্সি টাকা ফেরত না দিলে লাইসেন্সপ্রাপ্ত এজেন্সির বিরুদ্ধে ধর্ম বিষয়ক মন্ত্রণালয়ে অভিযোগ করতে পারেন।'],
             ],
-            'related' => [],
+            'related' => ['visa-document-checklist', 'air-ticket-fare-rules'],
             'tools' => [],
             'links' => ['cat:travels/umrah-package', 'cat:travels/hajj-package'],
         ],
-    ];
+
+        /* ------------------------------------------------------------------ */
+        'tv-size-by-viewing-distance' => [
+            'section' => 'electronics/tv-video',
+            'short' => ['TV size for your room', 'রুমের জন্য TV-র মাপ'],
+            'title' => 'What Size TV Should You Buy for Your Viewing Distance?',
+            'h1' => ['What Size TV Should You Buy for Your Viewing Distance?', 'বসার দূরত্ব অনুযায়ী কত ইঞ্চির TV কিনবেন?'],
+            'descr' => 'Pick a 32, 43, 50, 55 or 65 inch TV by how far you sit, and see why a 4K screen can be bigger than a Full HD one at the same distance.',
+            'lead' => ['For a 4K TV, sit about 1 to 1.5 times the screen size away; for a Full HD TV, about 1.5 to 2.5 times. In practice, a 43 inch TV suits a seat about 5–8 ft away, a 55 inch about 7–10 ft and a 65 inch about 8–11 ft.',
+                       '4K TV-র ক্ষেত্রে স্ক্রিনের মাপের প্রায় ১ থেকে ১.৫ গুণ দূরে বসুন; Full HD TV-তে প্রায় ১.৫ থেকে ২.৫ গুণ। বাস্তবে ৪৩ ইঞ্চি TV প্রায় ৫–৮ ফুট, ৫৫ ইঞ্চি প্রায় ৭–১০ ফুট আর ৬৫ ইঞ্চি প্রায় ৮–১১ ফুট দূরের আসনের জন্য উপযুক্ত।'],
+            'sections' => [
+                ['id' => 'size-table', 'h' => ['Which TV size fits which distance?', 'কোন দূরত্বে কোন মাপের TV?'], 'kind' => 'table',
+                 'cols' => [['Seat distance (approx.)', 'বসার দূরত্ব (আনুমানিক)'], ['Full HD TV', 'Full HD TV'], ['4K TV', '4K TV']],
+                 'rows' => [
+                    [['4–5 ft', '৪–৫ ফুট'], ['32 inch', '৩২ ইঞ্চি'], ['43 inch', '৪৩ ইঞ্চি']],
+                    [['5–7 ft', '৫–৭ ফুট'], ['40–43 inch', '৪০–৪৩ ইঞ্চি'], ['50–55 inch', '৫০–৫৫ ইঞ্চি']],
+                    [['7–9 ft', '৭–৯ ফুট'], ['50 inch', '৫০ ইঞ্চি'], ['55–65 inch', '৫৫–৬৫ ইঞ্চি']],
+                    [['9–11 ft', '৯–১১ ফুট'], ['55 inch', '৫৫ ইঞ্চি'], ['65–75 inch', '৬৫–৭৫ ইঞ্চি']],
+                 ]],
+                ['id' => 'resolution', 'h' => ['Why can a 4K TV be bigger at the same distance?', 'একই দূরত্বে 4K TV কেন বড় নেওয়া যায়?'], 'kind' => 'text', 'items' => [
+                    ['A 4K screen has four times the pixels of Full HD. Sit close to a large Full HD screen and you start to see the dots; a 4K screen of the same size still looks sharp. That is why the 4K column above allows a bigger screen for each distance. Below about 40 inches, 4K makes little visible difference.',
+                     '4K স্ক্রিনে Full HD-র চার গুণ পিক্সেল থাকে। বড় Full HD স্ক্রিনের কাছে বসলে বিন্দুগুলো চোখে পড়ে; একই মাপের 4K স্ক্রিন তখনও পরিষ্কার দেখায়। তাই ওপরের টেবিলে 4K-তে প্রতি দূরত্বে বড় স্ক্রিন ধরা হয়েছে। প্রায় ৪০ ইঞ্চির নিচে 4K-র পার্থক্য খুব একটা চোখে পড়ে না।'],
+                ]],
+                ['id' => 'room-checks', 'h' => ['What else in the room decides the size?', 'রুমের আর কী মাপ ঠিক করে?'], 'kind' => 'list', 'items' => [
+                    ['Wall or stand width: a 55 inch TV is about 4 ft wide and a 65 inch about 4.75 ft. Measure the wall or cabinet first.', 'দেয়াল বা স্ট্যান্ডের প্রস্থ: ৫৫ ইঞ্চি TV প্রায় ৪ ফুট আর ৬৫ ইঞ্চি প্রায় ৪.৭৫ ফুট চওড়া। আগে দেয়াল বা কেবিনেট মাপুন।'],
+                    ['Screen height: the middle of the screen should be close to eye level when seated, so a wall bracket is usually mounted lower than people expect.', 'স্ক্রিনের উচ্চতা: বসা অবস্থায় স্ক্রিনের মাঝখান চোখের উচ্চতার কাছাকাছি থাকা উচিত, তাই ওয়াল ব্র্যাকেট সাধারণত ধারণার চেয়ে নিচে লাগে।'],
+                    ['Windows opposite the screen cause glare; a brighter panel or curtains help more than a bigger size.', 'স্ক্রিনের উল্টো দিকে জানালা থাকলে প্রতিফলন হয়; বড় মাপের চেয়ে উজ্জ্বল প্যানেল বা পর্দা বেশি কাজে দেয়।'],
+                ]],
+                ['id' => 'before-buying', 'h' => ['What should you confirm before buying a TV?', 'TV কেনার আগে কী নিশ্চিত করবেন?'], 'kind' => 'steps', 'items' => [
+                    ['Measure from your main seat to the wall in feet and pick the size from the table.', 'মূল আসন থেকে দেয়াল পর্যন্ত ফুটে মাপুন আর টেবিল থেকে মাপ বেছে নিন।'],
+                    ['Check whether the price includes the wall bracket and installation.', 'দামে ওয়াল ব্র্যাকেট আর ইনস্টলেশন আছে কি না দেখুন।'],
+                    ['Get the panel warranty in writing; the panel is the most expensive part to replace.', 'প্যানেলের ওয়ারেন্টি লিখিত নিন; প্যানেল বদলানোই সবচেয়ে ব্যয়বহুল।'],
+                ]],
+            ],
+            'faq' => [
+                ['Is a 55 inch TV too big for a bedroom?', 'Not if you sit about 7 ft or more away and the TV is 4K. Closer than that, a 43 or 50 inch is more comfortable.', 'বেডরুমের জন্য কি ৫৫ ইঞ্চি TV বেশি বড়?', 'প্রায় ৭ ফুট বা বেশি দূরে বসলে আর TV 4K হলে না। এর চেয়ে কাছে হলে ৪৩ বা ৫০ ইঞ্চি বেশি আরামদায়ক।'],
+                ['How is TV size measured?', 'Diagonally, from one corner of the screen to the opposite corner, in inches. It does not include the frame.', 'TV-র মাপ কীভাবে মাপা হয়?', 'স্ক্রিনের এক কোণ থেকে উল্টো কোণ পর্যন্ত কোনাকুনি, ইঞ্চিতে। ফ্রেম এর মধ্যে ধরা হয় না।'],
+            ],
+            'related' => ['ac-tonnage-for-room-size'],
+            'tools' => [],
+            'links' => ['cat:electronics/tv-video'],
+        ],
+
+        /* ------------------------------------------------------------------ */
+        'refrigerator-size-for-family' => [
+            'section' => 'electronics/home-appliance',
+            'short' => ['Fridge size for your family', 'পরিবারের জন্য ফ্রিজের মাপ'],
+            'title' => 'What Size Refrigerator Does Your Family Need?',
+            'h1' => ['What Size Refrigerator Does Your Family Need?', 'আপনার পরিবারের জন্য কত লিটারের ফ্রিজ লাগবে?'],
+            'descr' => 'Choose a refrigerator in litres by family size and shopping habits, and decide between direct-cool (frost) and frost-free (non-frost) and an inverter compressor.',
+            'lead' => ['Plan on roughly 50–75 litres per person: about 150–200 litres for 1–2 people, 200–300 litres for 3–4, and 300–400 litres for 5–6. Go bigger if you buy fish and meat in bulk or store food for a week, because the freezer fills first.',
+                       'প্রতি জনে মোটামুটি ৫০–৭৫ লিটার ধরুন: ১–২ জনে প্রায় ১৫০–২০০ লিটার, ৩–৪ জনে ২০০–৩০০ লিটার, আর ৫–৬ জনে ৩০০–৪০০ লিটার। একসাথে মাছ-মাংস কিনলে বা সপ্তাহের খাবার রাখলে বড় নিন, কারণ আগে ফ্রিজার ভরে যায়।'],
+            'sections' => [
+                ['id' => 'size-table', 'h' => ['Which fridge size fits which family?', 'কোন পরিবারে কত লিটার?'], 'kind' => 'table',
+                 'cols' => [['People at home', 'বাসার মানুষ'], ['Total capacity (approx.)', 'মোট ধারণক্ষমতা (আনুমানিক)'], ['Usual type', 'সাধারণ ধরন']],
+                 'rows' => [
+                    [['1–2', '১–২'], ['150–200 L', '১৫০–২০০ লিটার'], ['Single or small double door', 'সিঙ্গেল বা ছোট ডাবল ডোর']],
+                    [['3–4', '৩–৪'], ['200–300 L', '২০০–৩০০ লিটার'], ['Double door', 'ডাবল ডোর']],
+                    [['5–6', '৫–৬'], ['300–400 L', '৩০০–৪০০ লিটার'], ['Double door, large freezer', 'ডাবল ডোর, বড় ফ্রিজার']],
+                    [['7 or more', '৭ বা বেশি'], ['400 L or more, or a separate deep freezer', '৪০০ লিটার বা বেশি, অথবা আলাদা ডিপ ফ্রিজ'], ['Side-by-side or two units', 'সাইড-বাই-সাইড বা দুটি ইউনিট']],
+                 ]],
+                ['id' => 'frost', 'h' => ['Frost or non-frost: which should you buy?', 'ফ্রস্ট না নন-ফ্রস্ট: কোনটি কিনবেন?'], 'kind' => 'table',
+                 'cols' => [['', ''], ['Frost (direct cool)', 'ফ্রস্ট (ডাইরেক্ট কুল)'], ['Non-frost (frost free)', 'নন-ফ্রস্ট (ফ্রস্ট ফ্রি)']],
+                 'rows' => [
+                    [['Ice in the freezer', 'ফ্রিজারে বরফ'], ['Builds up; defrost by hand', 'জমে; হাতে গলাতে হয়'], ['Does not build up', 'জমে না']],
+                    [['Price', 'দাম'], ['Lower', 'কম'], ['Higher', 'বেশি']],
+                    [['Electricity use', 'বিদ্যুৎ খরচ'], ['Usually lower', 'সাধারণত কম'], ['Usually a little higher (fan and defrost heater)', 'সাধারণত একটু বেশি (ফ্যান ও ডিফ্রস্ট হিটার)']],
+                    [['Best for', 'যাদের জন্য ভালো'], ['Small budget, frequent load-shedding', 'সীমিত বাজেট, ঘন ঘন লোডশেডিং'], ['Families who keep a full freezer', 'যারা ফ্রিজার ভরা রাখেন']],
+                 ]],
+                ['id' => 'checks', 'h' => ['What else should you check?', 'আর কী দেখবেন?'], 'kind' => 'list', 'items' => [
+                    ['Freezer share: if you store a lot of fish and meat, compare the freezer litres, not only the total.', 'ফ্রিজারের ভাগ: বেশি মাছ-মাংস রাখলে শুধু মোট নয়, ফ্রিজারের লিটার মিলিয়ে দেখুন।'],
+                    ['An inverter compressor runs more quietly and uses less electricity, and handles voltage swings better.', 'ইনভার্টার কম্প্রেসর কম শব্দে চলে, বিদ্যুৎ কম খরচ করে আর ভোল্টেজের ওঠানামা ভালো সামলায়।'],
+                    ['Leave a few inches of space at the back and sides for air; measure the kitchen spot and the door width.', 'পেছনে আর পাশে বাতাসের জন্য কয়েক ইঞ্চি জায়গা রাখুন; রান্নাঘরের জায়গা আর দরজার প্রস্থ মেপে নিন।'],
+                    ['Get the compressor warranty in writing, separately from the general warranty.', 'সাধারণ ওয়ারেন্টি থেকে আলাদা করে কম্প্রেসর ওয়ারেন্টি লিখিত নিন।'],
+                ]],
+            ],
+            'faq' => [
+                ['Is a 250 litre fridge enough for 4 people?', 'Usually yes if you shop every few days. If you buy in bulk for a week or more, choose 300 litres or more.', '৪ জনের জন্য কি ২৫০ লিটার ফ্রিজ যথেষ্ট?', 'কয়েক দিন পরপর বাজার করলে সাধারণত হ্যাঁ। এক সপ্তাহ বা বেশির বাজার একসাথে করলে ৩০০ লিটার বা বেশি নিন।'],
+                ['Do I need a voltage stabilizer?', 'An inverter fridge usually works across a wide voltage range. For a non-inverter fridge in an area with frequent voltage drops, a stabilizer protects the compressor.', 'ভোল্টেজ স্ট্যাবিলাইজার কি লাগবে?', 'ইনভার্টার ফ্রিজ সাধারণত বড় ভোল্টেজ সীমায় চলে। ঘন ঘন ভোল্টেজ কমে এমন এলাকায় নন-ইনভার্টার ফ্রিজে স্ট্যাবিলাইজার কম্প্রেসর রক্ষা করে।'],
+            ],
+            'related' => ['ac-tonnage-for-room-size'],
+            'tools' => [],
+            'links' => ['cat:electronics/home-appliance'],
+        ],
+
+        /* ------------------------------------------------------------------ */
+        'solid-wood-vs-board-furniture' => [
+            'section' => 'household/furniture',
+            'short' => ['Solid wood or board furniture', 'কাঠ না বোর্ডের ফার্নিচার'],
+            'title' => 'Solid Wood vs Board Furniture: Which Should You Buy?',
+            'h1' => ['Solid Wood vs Board Furniture: Which Should You Buy?', 'কাঠ না বোর্ডের ফার্নিচার: কোনটি কিনবেন?'],
+            'descr' => 'Compare segun, mahogany and gamari wood with particle board, MDF and plywood on price, strength, damp and termites, and learn how to tell them apart in a shop.',
+            'lead' => ['Solid wood (segun/teak, mahogany, gamari) costs more but lasts for decades and can be repaired and repolished. Board furniture (particle board, MDF, plywood with laminate) is cheaper and lighter but swells with damp and is hard to repair. For a bed or dining table you will keep, choose solid wood; for a rented flat or a short-term need, board is reasonable.',
+                       'কাঠের ফার্নিচার (সেগুন, মেহগনি, গামারি) দামি হলেও কয়েক দশক টেকে, মেরামত আর নতুন পালিশ করা যায়। বোর্ডের ফার্নিচার (পার্টিকেল বোর্ড, MDF, ল্যামিনেটসহ প্লাইউড) সস্তা আর হালকা, কিন্তু স্যাঁতসেঁতে হলে ফুলে যায় আর মেরামত কঠিন। দীর্ঘদিন রাখবেন এমন খাট বা ডাইনিং টেবিলে কাঠ নিন; ভাড়া বাসা বা অল্প সময়ের প্রয়োজনে বোর্ড চলে।'],
+            'sections' => [
+                ['id' => 'compare', 'h' => ['How do the materials compare?', 'উপকরণগুলোর তুলনা কেমন?'], 'kind' => 'table',
+                 'cols' => [['Material', 'উপকরণ'], ['Strength and life', 'মজবুতি ও আয়ু'], ['Damp and termites', 'স্যাঁতসেঁতে ও উইপোকা'], ['Price', 'দাম']],
+                 'rows' => [
+                    [['Segun (teak)', 'সেগুন'], ['Very strong, decades', 'খুব মজবুত, কয়েক দশক'], ['Resists both well', 'দুটোই ভালো প্রতিরোধ করে'], ['Highest', 'সবচেয়ে বেশি']],
+                    [['Mahogany, gamari', 'মেহগনি, গামারি'], ['Strong, long life', 'মজবুত, দীর্ঘ আয়ু'], ['Good if seasoned and treated', 'শুকানো ও ট্রিটমেন্ট করা হলে ভালো'], ['High', 'বেশি']],
+                    [['Plywood', 'প্লাইউড'], ['Good, holds screws', 'ভালো, স্ক্রু ধরে রাখে'], ['Fair; marine grade is better', 'মাঝারি; মেরিন গ্রেড ভালো'], ['Medium', 'মাঝারি']],
+                    [['MDF', 'MDF'], ['Fair, smooth for paint', 'মাঝারি, রঙের জন্য মসৃণ'], ['Swells with water', 'পানিতে ফুলে যায়'], ['Low–medium', 'কম–মাঝারি']],
+                    [['Particle board', 'পার্টিকেল বোর্ড'], ['Weakest, screws loosen', 'সবচেয়ে দুর্বল, স্ক্রু ঢিলা হয়'], ['Swells and crumbles with damp', 'স্যাঁতসেঁতে হলে ফুলে ভেঙে যায়'], ['Lowest', 'সবচেয়ে কম']],
+                 ]],
+                ['id' => 'tell-apart', 'h' => ['How can you tell solid wood from board in a shop?', 'দোকানে কাঠ আর বোর্ড কীভাবে চিনবেন?'], 'kind' => 'list', 'items' => [
+                    ['Look at an unfinished edge or the back panel: solid wood shows grain running through; board shows compressed chips or layers under a thin sheet.', 'রং না করা কিনারা বা পেছনের প্যানেল দেখুন: কাঠে আঁশ ভেতর পর্যন্ত চলে যায়; বোর্ডে পাতলা শিটের নিচে চাপা গুঁড়া বা স্তর দেখা যায়।'],
+                    ['Lift one side: solid wood of the same size is noticeably heavier.', 'এক পাশ তুলে দেখুন: একই মাপের কাঠের ফার্নিচার স্পষ্টভাবে বেশি ভারী।'],
+                    ['A repeating identical grain pattern on every panel usually means a printed laminate, not real wood.', 'প্রতিটি প্যানেলে হুবহু একই নকশার আঁশ মানে সাধারণত ছাপানো ল্যামিনেট, আসল কাঠ নয়।'],
+                    ['Ask the seller to write the wood type in the bill; "wood finish" or "wooden look" is not wood.', 'বিক্রেতাকে বিলে কাঠের নাম লিখে দিতে বলুন; "উড ফিনিশ" বা "কাঠের মতো" মানে কাঠ নয়।'],
+                ]],
+                ['id' => 'before-buying', 'h' => ['What should you check before buying?', 'কেনার আগে কী দেখবেন?'], 'kind' => 'steps', 'items' => [
+                    ['Ask whether the wood is seasoned (dried) and treated against termites; unseasoned wood cracks and warps.', 'কাঠ শুকানো (সিজনড) আর উইপোকা প্রতিরোধী ট্রিটমেন্ট করা কি না জিজ্ঞাসা করুন; কাঁচা কাঠ ফেটে বেঁকে যায়।'],
+                    ['Check the joints: dowels or mortise-and-tenon joints last longer than staples and glue.', 'জোড়া দেখুন: ডোয়েল বা খাঁজ-জোড়া স্ট্যাপল আর আঠার চেয়ে বেশি টেকে।'],
+                    ['Measure the room, the doors and the stairs before ordering a large piece.', 'বড় ফার্নিচার অর্ডারের আগে রুম, দরজা আর সিঁড়ি মাপুন।'],
+                ]],
+            ],
+            'faq' => [
+                ['Is board furniture bad?', 'Not for light use in a dry room. It is a poor choice for kitchens, bathrooms, ground floors that get damp, or anything that carries heavy weight.', 'বোর্ডের ফার্নিচার কি খারাপ?', 'শুকনো রুমে হালকা ব্যবহারে না। রান্নাঘর, বাথরুম, স্যাঁতসেঁতে নিচতলা বা ভারী জিনিস রাখার জন্য এটি ভালো পছন্দ নয়।'],
+                ['Which wood is best for a bed in Bangladesh?', 'Segun is the most durable. Mahogany and gamari cost less and last well if the wood is seasoned and treated.', 'বাংলাদেশে খাটের জন্য কোন কাঠ ভালো?', 'সেগুন সবচেয়ে টেকসই। কাঠ শুকানো ও ট্রিটমেন্ট করা হলে মেহগনি আর গামারি কম দামে ভালো টেকে।'],
+            ],
+            'related' => ['how-to-choose-a-mattress'],
+            'tools' => [],
+            'links' => ['cat:household/furniture', 'cat:household/office-furniture'],
+        ],
+
+        /* ------------------------------------------------------------------ */
+        'how-to-choose-a-mattress' => [
+            'section' => 'household/bedding',
+            'short' => ['Choosing a mattress', 'ম্যাট্রেস বাছাই'],
+            'title' => 'How to Choose a Mattress: Size, Material and Firmness',
+            'h1' => ['How to Choose a Mattress: Size, Material and Firmness', 'ম্যাট্রেস কীভাবে বাছবেন: মাপ, উপকরণ আর শক্ত-নরম'],
+            'descr' => 'Match the mattress to your bed size, pick coir, foam or spring for Bangladesh\'s heat, and choose the firmness for how you sleep.',
+            'lead' => ['Measure the inside of the bed frame first, then choose the material and firmness. Coir (narikel chobra) and firm foam suit people who sleep on their back or have back pain; softer foam or a spring mattress suits side sleepers. In hot, humid weather, coir and spring mattresses stay cooler than thick memory foam.',
+                       'আগে খাটের ভেতরের মাপ নিন, তারপর উপকরণ আর শক্ত-নরম বাছুন। নারিকেলের ছোবড়া আর শক্ত ফোম চিত হয়ে ঘুমানো বা পিঠে ব্যথা আছে এমনদের জন্য ভালো; কাত হয়ে ঘুমালে নরম ফোম বা স্প্রিং ম্যাট্রেস ভালো। গরম ও আর্দ্র আবহাওয়ায় মোটা মেমরি ফোমের চেয়ে ছোবড়া আর স্প্রিং ম্যাট্রেস ঠান্ডা থাকে।'],
+            'sections' => [
+                ['id' => 'sizes', 'h' => ['What are the common mattress sizes?', 'ম্যাট্রেসের সাধারণ মাপ কী কী?'], 'kind' => 'table',
+                 'cols' => [['Name', 'নাম'], ['Usual size (approx.)', 'সাধারণ মাপ (আনুমানিক)'], ['For', 'কার জন্য']],
+                 'rows' => [
+                    [['Single', 'সিঙ্গেল'], ['3 × 6.5 ft', '৩ × ৬.৫ ফুট'], ['One person, children', 'একজন, শিশু']],
+                    [['Semi-double', 'সেমি-ডাবল'], ['4 × 6.5 ft', '৪ × ৬.৫ ফুট'], ['One adult with room to spare', 'একজন প্রাপ্তবয়স্ক, বাড়তি জায়গাসহ']],
+                    [['Double / queen', 'ডাবল / কুইন'], ['5 × 7 ft', '৫ × ৭ ফুট'], ['Two adults', 'দুজন প্রাপ্তবয়স্ক']],
+                    [['King', 'কিং'], ['6 × 7 ft', '৬ × ৭ ফুট'], ['Two adults and a child', 'দুজন প্রাপ্তবয়স্ক ও একটি শিশু']],
+                 ]],
+                ['id' => 'materials', 'h' => ['Which mattress material should you choose?', 'কোন উপকরণের ম্যাট্রেস নেবেন?'], 'kind' => 'table',
+                 'cols' => [['Material', 'উপকরণ'], ['Feel', 'অনুভূতি'], ['In heat', 'গরমে'], ['Watch for', 'খেয়াল রাখুন']],
+                 'rows' => [
+                    [['Coir (rubberised)', 'ছোবড়া (রাবারাইজড)'], ['Firm', 'শক্ত'], ['Cool, breathes well', 'ঠান্ডা, বাতাস চলে'], ['Can sag if low density', 'কম ঘনত্বের হলে বসে যেতে পারে']],
+                    [['Foam', 'ফোম'], ['Firm to soft (by density)', 'শক্ত থেকে নরম (ঘনত্ব অনুযায়ী)'], ['Warmer', 'বেশি গরম'], ['Low density foam dips in a year or two', 'কম ঘনত্বের ফোম এক-দুই বছরে দেবে যায়']],
+                    [['Memory foam', 'মেমরি ফোম'], ['Soft, shapes to the body', 'নরম, শরীরের আকার নেয়'], ['Warmest', 'সবচেয়ে গরম'], ['Choose a cooling top layer', 'ঠান্ডা রাখার ওপরের স্তর নিন']],
+                    [['Spring', 'স্প্রিং'], ['Medium, bouncy', 'মাঝারি, স্প্রিংয়ের মতো'], ['Cool', 'ঠান্ডা'], ['Pocket springs move less when a partner turns', 'পকেট স্প্রিংয়ে সঙ্গী নড়লে কম দোলে']],
+                 ]],
+                ['id' => 'firmness', 'h' => ['How firm should your mattress be?', 'ম্যাট্রেস কতটা শক্ত হওয়া উচিত?'], 'kind' => 'list', 'items' => [
+                    ['Back sleepers and people with lower back pain: medium-firm to firm, so the hips do not sink.', 'চিত হয়ে ঘুমালে আর কোমরে ব্যথা থাকলে: মাঝারি-শক্ত থেকে শক্ত, যাতে কোমর ডুবে না যায়।'],
+                    ['Side sleepers: medium, so the shoulder and hip can sink a little and the spine stays straight.', 'কাত হয়ে ঘুমালে: মাঝারি, যাতে কাঁধ আর কোমর একটু ডোবে আর মেরুদণ্ড সোজা থাকে।'],
+                    ['Heavier people: higher-density foam or coir, which keeps its shape longer.', 'বেশি ওজনের মানুষ: বেশি ঘনত্বের ফোম বা ছোবড়া, যা বেশিদিন আকার ধরে রাখে।'],
+                ]],
+                ['id' => 'before-buying', 'h' => ['What should you check before buying?', 'কেনার আগে কী দেখবেন?'], 'kind' => 'steps', 'items' => [
+                    ['Measure the inside of the bed frame in inches; a mattress that is too big will bend at the edges.', 'খাটের ভেতরের মাপ ইঞ্চিতে নিন; বড় ম্যাট্রেস কিনারায় বেঁকে যায়।'],
+                    ['Ask for the foam density or the coir thickness, and the warranty against sagging.', 'ফোমের ঘনত্ব বা ছোবড়ার পুরুত্ব, আর দেবে যাওয়ার বিরুদ্ধে ওয়ারেন্টি জিজ্ঞাসা করুন।'],
+                    ['Lie on it in your usual sleeping position for a few minutes before you pay.', 'টাকা দেওয়ার আগে কয়েক মিনিট আপনার স্বাভাবিক ঘুমের ভঙ্গিতে শুয়ে দেখুন।'],
+                ]],
+            ],
+            'faq' => [
+                ['How thick should a mattress be?', 'About 5–6 inches is common for foam and coir; 8 inches or more for spring and memory foam. Thicker is not always firmer.', 'ম্যাট্রেস কত ইঞ্চি পুরু হওয়া উচিত?', 'ফোম আর ছোবড়ায় প্রায় ৫–৬ ইঞ্চি সাধারণ; স্প্রিং আর মেমরি ফোমে ৮ ইঞ্চি বা বেশি। বেশি পুরু মানেই বেশি শক্ত নয়।'],
+                ['How long does a mattress last?', 'A good one lasts about 7–10 years. Replace it when it dips in the middle or you wake up stiff.', 'ম্যাট্রেস কতদিন টেকে?', 'ভালো ম্যাট্রেস প্রায় ৭–১০ বছর টেকে। মাঝখানে দেবে গেলে বা ঘুম থেকে উঠে শরীর শক্ত লাগলে বদলান।'],
+            ],
+            'related' => ['solid-wood-vs-board-furniture'],
+            'tools' => [],
+            'links' => ['cat:household/bedding', 'cat:household/furniture'],
+        ],
+
+        /* ------------------------------------------------------------------ */
+        'motorcycle-helmet-size-and-safety' => [
+            'section' => 'car-bike/bike-accessories',
+            'short' => ['Helmet size and safety', 'হেলমেটের মাপ ও নিরাপত্তা'],
+            'title' => 'How to Choose a Motorcycle Helmet: Size and Safety Marks',
+            'h1' => ['How to Choose a Motorcycle Helmet: Size and Safety Marks', 'মোটরসাইকেলের হেলমেট কীভাবে বাছবেন: মাপ ও নিরাপত্তা চিহ্ন'],
+            'descr' => 'Measure your head for the right helmet size, choose full face, modular or open face, and check for a recognised safety certification before you buy.',
+            'lead' => ['Measure around your head just above the eyebrows and ears, then pick the size from the maker\'s chart. A helmet that fits stays put when you shake your head and presses evenly without a sore spot. Buy one with a recognised safety certification such as ECE 22.06, DOT or ISI, and replace any helmet that has taken a hard hit.',
+                       'ভ্রু আর কানের ঠিক ওপর দিয়ে মাথার চারপাশ মাপুন, তারপর নির্মাতার চার্ট থেকে মাপ বাছুন। ঠিক মাপের হেলমেট মাথা নাড়ালে নড়ে না আর কোথাও ব্যথা না দিয়ে সমানভাবে চাপ দেয়। ECE 22.06, DOT বা ISI-র মতো স্বীকৃত নিরাপত্তা সনদের হেলমেট কিনুন, আর জোরে আঘাত লাগা হেলমেট বদলে ফেলুন।'],
+            'sections' => [
+                ['id' => 'size-table', 'h' => ['Which helmet size fits your head?', 'আপনার মাথায় কোন মাপের হেলমেট?'], 'kind' => 'table',
+                 'cols' => [['Head circumference', 'মাথার পরিধি'], ['Usual size', 'সাধারণ মাপ']],
+                 'rows' => [
+                    [['55–56 cm', '৫৫–৫৬ সেমি'], ['S', 'S']],
+                    [['57–58 cm', '৫৭–৫৮ সেমি'], ['M', 'M']],
+                    [['59–60 cm', '৫৯–৬০ সেমি'], ['L', 'L']],
+                    [['61–62 cm', '৬১–৬২ সেমি'], ['XL', 'XL']],
+                 ]],
+                ['id' => 'types', 'h' => ['Full face, modular or open face?', 'ফুল ফেস, মডুলার না ওপেন ফেস?'], 'kind' => 'table',
+                 'cols' => [['Type', 'ধরন'], ['Protection', 'সুরক্ষা'], ['Comfort in heat', 'গরমে আরাম']],
+                 'rows' => [
+                    [['Full face', 'ফুল ফেস'], ['Highest: covers chin and jaw', 'সবচেয়ে বেশি: থুতনি ও চোয়াল ঢাকে'], ['Warmest', 'সবচেয়ে গরম']],
+                    [['Modular (flip-up)', 'মডুলার (ফ্লিপ-আপ)'], ['High when the chin bar is locked', 'থুতনির অংশ লক করা থাকলে বেশি'], ['Middle', 'মাঝারি']],
+                    [['Open face', 'ওপেন ফেস'], ['Less: chin and face open', 'কম: থুতনি আর মুখ খোলা'], ['Coolest', 'সবচেয়ে ঠান্ডা']],
+                 ]],
+                ['id' => 'fit-check', 'h' => ['How do you check the fit?', 'মাপ ঠিক কি না কীভাবে বুঝবেন?'], 'kind' => 'steps', 'items' => [
+                    ['Put it on and fasten the strap so only two fingers fit under the chin.', 'পরে স্ট্র্যাপ এমনভাবে বাঁধুন যাতে থুতনির নিচে শুধু দুই আঙুল ঢোকে।'],
+                    ['Shake your head side to side: the helmet should move your skin with it, not slide.', 'মাথা দুই পাশে নাড়ান: হেলমেট পিছলাবে না, ত্বকসহ নড়বে।'],
+                    ['Wear it for a few minutes: a pressure spot on the forehead means the shape or size is wrong.', 'কয়েক মিনিট পরে থাকুন: কপালে চাপ লাগলে আকার বা মাপ ভুল।'],
+                ]],
+                ['id' => 'safety', 'h' => ['How do you spot a fake or unsafe helmet?', 'নকল বা অনিরাপদ হেলমেট কীভাবে চিনবেন?'], 'kind' => 'list', 'items' => [
+                    ['Look for a certification label sewn or printed inside, not only a sticker on the back.', 'শুধু পেছনের স্টিকার নয়, ভেতরে সেলাই বা ছাপা সনদের লেবেল খুঁজুন।'],
+                    ['Press the inner foam: a safety helmet has a thick, hard foam liner (EPS), not just soft padding.', 'ভেতরের ফোম চাপ দিন: নিরাপদ হেলমেটে শুধু নরম প্যাড নয়, পুরু শক্ত ফোম স্তর (EPS) থাকে।'],
+                    ['A very light helmet at a very low price is often a "cap" helmet that will not protect in a crash.', 'খুব হালকা আর খুব কম দামের হেলমেট প্রায়ই "ক্যাপ" হেলমেট, দুর্ঘটনায় রক্ষা করে না।'],
+                ]],
+            ],
+            'faq' => [
+                ['Is a helmet required for the pillion rider in Bangladesh?', 'Yes. The law requires both the rider and the passenger to wear a helmet.', 'বাংলাদেশে কি পেছনের আরোহীরও হেলমেট লাগে?', 'হ্যাঁ। আইন অনুযায়ী চালক আর আরোহী দুজনেরই হেলমেট পরা বাধ্যতামূলক।'],
+                ['When should I replace my helmet?', 'After any crash or hard drop, even with no visible damage, and roughly every five years because the foam liner ages.', 'হেলমেট কখন বদলাব?', 'যেকোনো দুর্ঘটনা বা জোরে পড়ে যাওয়ার পর, দাগ না দেখা গেলেও; আর ফোম স্তর পুরোনো হয় বলে মোটামুটি পাঁচ বছর পরপর।'],
+            ],
+            'related' => ['used-vehicle-papers-bangladesh'],
+            'tools' => [],
+            'links' => ['cat:car-bike/bike-accessories', 'cat:car-bike/accessories'],
+        ],
+    ], guide_pages_outer2());
 }

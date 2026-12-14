@@ -567,6 +567,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
       <a href="#" data-i18n="footer.giftCards">Gift cards</a>
       <a href="<?= base_path() ?>/brand/list/" data-i18n="footer.brands">Brands</a>
       <a href="<?= base_path() ?>/blog.php" data-i18n="footer.blog">Blog</a>
+      <a href="<?= base_path() ?>/guides/" data-i18n="footer.guides">Guides</a>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer.forSellers">For Sellers</h4>
@@ -615,7 +616,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
 <script src="<?= base_path() ?>/api/category-urls.php"></script>
 <script src="<?= base_path() ?>/js/nav-data.js?v=4"></script>
 <script src="<?= base_path() ?>/js/catalog-data.js?v=4"></script>
-<script src="<?= base_path() ?>/js/main.js?v=9"></script>
+<script src="<?= base_path() ?>/js/main.js?v=10"></script>
 <?php if ($product): ?>
 <script>
   Object.assign(window.I18N.dict, {

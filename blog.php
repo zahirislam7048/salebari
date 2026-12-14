@@ -162,6 +162,7 @@ $posts   = rows(
 <?= blog_guide_html() ?>
 <section class="section">
   <div class="wrap seo-block seo-links">
+    <?= blog_guides_html('', 8) ?>
     <h2>Browse the bazaar</h2>
     <p>Ready to buy or sell? Jump straight to a category.</p>
     <?= seo_category_chips_html(3) ?>
@@ -195,6 +196,7 @@ $posts   = rows(
       <a href="<?= base_path() ?>/real-estate/" data-i18n="cat.realestate">Real Estate</a>
       <a href="brand/list/" data-i18n="footer.brands">Brands</a>
       <a href="blog.php" data-i18n="footer.blog">Blog</a>
+      <a href="guides/" data-i18n="footer.guides">Guides</a>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer.forSellers">For Sellers</h4>
@@ -243,7 +245,7 @@ $posts   = rows(
 <script src="api/category-urls.php"></script>
 <script src="js/nav-data.js?v=4"></script>
 <script src="js/catalog-data.js?v=4"></script>
-<script src="js/main.js?v=9"></script>
+<script src="js/main.js?v=10"></script>
 <script src="api/tracking-config.php"></script>
 <script src="js/tracking.js?v=1"></script>
 </body>

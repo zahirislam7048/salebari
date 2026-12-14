@@ -54,16 +54,11 @@ drift into the property cluster.
 Publishing order: outer guides first for a section, then deepen its core pages, so each core
 recommendation has an outer page explaining why it is true.
 
-## 6. Coverage gaps (next, in this order)
+## 6. Coverage gaps
 
-1. Electronics: TV size by seating distance; refrigerator capacity by family size.
-2. Household: solid wood vs board furniture; choosing a mattress.
-3. Car & Bike: helmet sizing and safety marks.
-4. Travels: visa document checklist.
-5. Jobs: spotting a fake job offer (asks for money).
-
-Each needs a brief in `docs/briefs/` first. One page per predicate + entity, never one page per keyword
-variant.
+The full plan, one outer guide per sub category with its status, is in `TOPICAL-MAP.md`. Work through its
+"Next" rows first. Each needs a brief in `docs/briefs/` first. One page per predicate + entity, never one page
+per keyword variant.
 
 ## 7. Rules for new pages
 
