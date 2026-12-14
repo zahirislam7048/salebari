@@ -41,7 +41,7 @@ function guide_pages_outer2(): array
                 ['How much advance is normal for a shop?', 'It varies widely by market; several months of rent is common, and prime market shops can ask much more. Always get the return terms in writing.', 'দোকানে কত অগ্রিম সাধারণ?', 'বাজারভেদে অনেক আলাদা; কয়েক মাসের ভাড়া সাধারণ, আর ভালো মার্কেটে অনেক বেশিও চায়। ফেরতের শর্ত সবসময় লিখিত নিন।'],
                 ['Can I run an office from a residential flat?', 'It may cause trouble with the trade licence and the building society. Ask the local authority and the owner first.', 'আবাসিক ফ্ল্যাটে কি অফিস চালানো যায়?', 'ট্রেড লাইসেন্স আর ভবন সমিতি নিয়ে সমস্যা হতে পারে। আগে স্থানীয় কর্তৃপক্ষ আর মালিককে জিজ্ঞাসা করুন।'],
             ],
-            [], ['cat:real-estate/commercial-space']),
+            ['commode-and-basin-buying-guide', 'choosing-floor-tiles'], ['cat:real-estate/commercial-space']),
 
         'commode-and-basin-buying-guide' => sbg('real-estate/sanitary',
             ['Commode and basin guide', 'কমোড ও বেসিন গাইড'],
@@ -174,7 +174,7 @@ function guide_pages_outer2(): array
                 ['Why does a 5000W PMPO speaker sound weak?', 'PMPO is not a real measure of power; the same speaker may be only 20–40W RMS.', '৫০০০W PMPO স্পিকার দুর্বল শোনায় কেন?', 'PMPO শক্তির আসল মাপ নয়; একই স্পিকার হয়তো মাত্র ২০–৪০W RMS।'],
                 ['Is a subwoofer worth it?', 'For music and films, yes: it handles deep bass so the main speakers sound cleaner.', 'সাবউফার কি দরকারি?', 'গান আর সিনেমার জন্য হ্যাঁ: গভীর বেস সামলায়, তাই মূল স্পিকার বেশি পরিষ্কার শোনায়।'],
             ],
-            [], ['cat:electronics/home-stage-audio']),
+            ['water-resistance-ip-ratings', 'radio-bands-fm-am-shortwave'], ['cat:electronics/home-stage-audio']),
 
         'pabx-for-small-office' => sbg('electronics/telephony',
             ['PABX for a small office', 'ছোট অফিসের PABX'],
@@ -201,7 +201,7 @@ function guide_pages_outer2(): array
                 ['What is an extension number?', 'A short internal number (for example 101) that rings one desk; calls between extensions are free.', 'এক্সটেনশন নম্বর কী?', 'একটি ছোট ভেতরের নম্বর (যেমন ১০১) যা একটি টেবিলে বাজে; এক্সটেনশনের মধ্যে কল বিনা খরচে।'],
                 ['Can mobile phones be extensions?', 'With an IP PBX, yes, through a softphone app.', 'মোবাইল কি এক্সটেনশন হতে পারে?', 'IP PBX-এ হ্যাঁ, সফটফোন অ্যাপের মাধ্যমে।'],
             ],
-            [], ['cat:electronics/telephony']),
+            ['fast-charging-and-fake-chargers', 'renting-a-shop-or-office'], ['cat:electronics/telephony']),
 
         'water-resistance-ip-ratings' => sbg('electronics/portable-media',
             ['Water resistance ratings', 'পানি প্রতিরোধ রেটিং'],
@@ -228,7 +228,7 @@ function guide_pages_outer2(): array
                 ['Is water damage covered by warranty?', 'Usually not, even on rated devices. Check the warranty terms.', 'পানিতে নষ্ট হলে কি ওয়ারেন্টি পাওয়া যায়?', 'সাধারণত না, রেটিং থাকলেও। ওয়ারেন্টির শর্ত দেখে নিন।'],
                 ['Is "water resistant" the same as "waterproof"?', 'No. Water resistant means it survives the stated rating, not any amount of water.', '"ওয়াটার রেজিস্ট্যান্ট" আর "ওয়াটারপ্রুফ" কি এক?', 'না। ওয়াটার রেজিস্ট্যান্ট মানে বলা রেটিং পর্যন্ত টেকে, যেকোনো পরিমাণ পানিতে নয়।'],
             ],
-            [], ['cat:electronics/portable-media', 'cat:electronics/mobile-accessories']),
+            ['speaker-power-rms-vs-peak', 'fast-charging-and-fake-chargers'], ['cat:electronics/portable-media', 'cat:electronics/mobile-accessories']),
 
         'radio-bands-fm-am-shortwave' => sbg('electronics/radio',
             ['FM, AM and shortwave', 'FM, AM ও শর্টওয়েভ'],
@@ -254,7 +254,7 @@ function guide_pages_outer2(): array
                 ['Why is AM clearer at night?', 'At night the upper atmosphere reflects medium-wave signals, so distant stations come in better.', 'রাতে AM কেন পরিষ্কার?', 'রাতে বায়ুমণ্ডলের ওপরের স্তর মিডিয়াম ওয়েভ ফিরিয়ে দেয়, তাই দূরের স্টেশন ভালো আসে।'],
                 ['Is a radio useful in an emergency?', 'Yes. During cyclones and floods, warnings are broadcast on radio, and a battery radio works without mobile network.', 'জরুরি অবস্থায় কি রেডিও কাজে লাগে?', 'হ্যাঁ। ঘূর্ণিঝড় আর বন্যায় রেডিওতে সতর্কবার্তা প্রচার হয়, আর ব্যাটারির রেডিও মোবাইল নেটওয়ার্ক ছাড়াই চলে।'],
             ],
-            [], ['cat:electronics/radio']),
+            ['speaker-power-rms-vs-peak', 'water-resistance-ip-ratings'], ['cat:electronics/radio']),
 
         'engine-oil-grades-explained' => sbg('car-bike/accessories',
             ['Engine oil grades', 'ইঞ্জিন অয়েলের গ্রেড'],
@@ -647,7 +647,7 @@ function guide_pages_outer2(): array
                 ['Is non-stick safe?', 'Yes when used normally; avoid heating it empty on high flame and replace it once the coating is damaged.', 'নন-স্টিক কি নিরাপদ?', 'স্বাভাবিক ব্যবহারে হ্যাঁ; খালি পাত্র বেশি আঁচে গরম করবেন না, আর প্রলেপ নষ্ট হলে বদলান।'],
                 ['Can I use a korai on induction?', 'Only a flat-based korai made of steel or iron; round-bottom korais do not sit on the glass.', 'ইনডাকশনে কি কড়াই চলে?', 'শুধু স্টিল বা লোহার সমান তলার কড়াই; গোল তলার কড়াই কাচের ওপর বসে না।'],
             ],
-            [], ['cat:household/kitchenware', 'cat:electronics/home-appliance']),
+            ['refrigerator-size-for-family', 'which-cleaner-for-which-surface'], ['cat:household/kitchenware', 'cat:electronics/home-appliance']),
 
         'choosing-floor-tiles' => sbg('household/decoration',
             ['Choosing floor tiles', 'মেঝের টাইলস বাছাই'],
@@ -785,7 +785,7 @@ function guide_pages_outer2(): array
                 ['How many sheets are in a ream?', 'A ream is usually 500 sheets.', 'এক রিমে কত পাতা?', 'এক রিমে সাধারণত ৫০০ পাতা।'],
                 ['Will thick paper jam my printer?', 'Most home printers handle up to about 120–160 GSM; check the printer manual for card.', 'মোটা কাগজে কি প্রিন্টার আটকায়?', 'বেশিরভাগ বাসার প্রিন্টার প্রায় ১২০–১৬০ GSM পর্যন্ত নেয়; কার্ডের জন্য প্রিন্টারের ম্যানুয়াল দেখুন।'],
             ],
-            [], ['cat:household/stationery-craft']),
+            ['drawer-channels-and-hinges', 'which-cleaner-for-which-surface'], ['cat:household/stationery-craft']),
 
         'bathroom-fittings-steel-grades' => sbg('household/bathroom-accessories',
             ['Bathroom fittings and rust', 'বাথরুম ফিটিং ও মরিচা'],

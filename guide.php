@@ -173,6 +173,13 @@ site_header(str_replace(' — SaleBari', '', $title), $head, false);
       <h2 class="catalog-subheading">Browse listings</h2>
       <?= attribute_backlinks_html(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '') ?>
       <?= property_chip_row(guide_links($g['links'])) ?>
+      <?php $sec = guide_section($g); $kids = [];
+        foreach (category_index() as $v) { if (strpos($v['path'], $sec . '/') === 0 && substr_count($v['path'], '/') === substr_count($sec, '/') + 1) { $kids[] = $v; } }
+        if ($sec !== 'real-estate' && $kids): ?>
+      <p class="catalog-back">Browse by type:
+        <?php foreach ($kids as $i => $v): ?><?= $i ? ' · ' : '' ?><a href="<?= e(category_url($v['row'])) ?>"><?= e($v['row']['name_en']) ?></a><?php endforeach; ?>
+      </p>
+      <?php endif; ?>
       <?php if (guide_section($g) === 'real-estate'): ?>
       <p class="catalog-back">← <a href="<?= e(guide_url()) ?>">All buying guides</a> · <a href="<?= e(property_url()) ?>">All property for sale</a></p>
       <?php else: ?>
