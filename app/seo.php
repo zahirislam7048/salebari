@@ -33,7 +33,13 @@ function seo_meta(array $o): string
 {
     $title = (string) ($o['title'] ?? 'SaleBari');
     $desc  = seo_clean((string) ($o['description'] ?? ''), 160);
-    $url   = abs_url((string) ($o['url'] ?? ($_SERVER['REQUEST_URI'] ?? '/')));
+    $url   = (string) ($o['url'] ?? strtok($_SERVER['REQUEST_URI'] ?? '/', '?'));
+    // Self-referencing canonical: page 2+ of a list points to itself, not to page 1.
+    $pgNo  = (int) ($_GET['page'] ?? 1);
+    if ($pgNo > 1 && strpos($url, '?') === false) {
+        $url .= '?page=' . $pgNo;
+    }
+    $url   = abs_url($url);
     $image = abs_url((string) ($o['image'] ?? '/assets/og-default.png'));
     $type  = (string) ($o['type'] ?? 'website');
 
