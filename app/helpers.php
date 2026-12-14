@@ -650,17 +650,7 @@ function category_nav_html(): string
         }
         $html .= '<li class="has-mega">' . $link($top) . '<div class="mega mega-narrow"><div class="mega-col">';
         foreach ($subs as $sub) {
-            $kids = $by[(int) $sub['row']['id']] ?? [];
-            if (!$kids) {
-                $html .= $link($sub);
-                continue;
-            }
-            $html .= '<span class="mega-item">' . $link($sub) . '<div class="flyout">'
-                . '<a class="flyout-all" href="' . e(base_path() . '/' . $sub['path'] . '/') . '" data-i18n="allin.' . (int) $sub['row']['id'] . '">All in ' . e($sub['row']['name_en']) . '</a>';
-            foreach ($kids as $kid) {
-                $html .= $link($kid);
-            }
-            $html .= '</div></span>';
+            $html .= $link($sub);
         }
         $html .= '</div></div></li>';
     }
