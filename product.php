@@ -173,7 +173,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= base_path() ?>/css/style.css?v=26">
+<link rel="stylesheet" href="<?= base_path() ?>/css/style.css?v=27">
 </head>
 <body class="has-pp-bar">
 
@@ -289,6 +289,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
 
     <nav class="pp-tabs" id="ppTabs" aria-label="Product sections">
       <a href="#pp-seller" data-i18n="pp.tab.seller">Seller</a>
+      <?php if (aplus_for_product($product)): ?><a href="#pp-aplus"><span data-lang="en">Details</span><span data-lang="bn">বিস্তারিত</span></a><?php endif; ?>
       <?php if ($specs): ?><a href="#pp-specs" data-i18n="pp.tab.specs">Specs</a><?php endif; ?>
       <?php if ($product['description_en']): ?><a href="#pp-overview" data-i18n="pp.tab.overview">Overview</a><?php endif; ?>
       <a href="#pp-reviews" data-i18n="pp.tab.reviews">Reviews</a>
@@ -407,6 +408,8 @@ $relatedCats = $category ? related_categories($category, 8) : [];
         </div>
       </div>
     </div>
+
+    <?= aplus_html($product) ?>
 
     <?php if ($specs): ?>
       <section class="pp-section" id="pp-specs">
@@ -761,6 +764,7 @@ endif; ?>
   if ($brand) { $ld['brand'] = ['@type' => 'Brand', 'name' => $brand['name']]; }
   if ($ratingCount) { $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratingValue' => round($ratingAvg, 1), 'reviewCount' => $ratingCount]; } ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<?= aplus_faq_schema($product) ?>
 <?php endif; ?>
 <?php if ($product): ?>
 <?= track_page_script([
