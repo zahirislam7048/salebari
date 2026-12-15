@@ -111,7 +111,101 @@ function aplus_content(): array
 /** The A+ entry for a product, or null. */
 function aplus_for_product(array $p): ?array
 {
-    return aplus_content()[(string) $p['title_en']] ?? null;
+    return aplus_content()[(string) $p['title_en']] ?? aplus_auto($p);
+}
+
+/** Built A+ content for products without a hand-written entry: the product's own data plus its category's
+    attributes, buying checks and question (app/category_attributes.php, app/category_content.php),
+    and the other listings in the same section. Nothing about the product is invented: specs appear only
+    if the seller entered them. Needs a banner in assets/aplus/auto/<image name>.webp to switch on. */
+function aplus_auto(array $p): ?array
+{
+    static $cache = [];
+    $id = (int) ($p['id'] ?? 0);
+    if (array_key_exists($id, $cache)) {
+        return $cache[$id];
+    }
+    $imgs = json_decode((string) ($p['images'] ?? ''), true) ?: [];
+    $main = (string) ($imgs[0] ?? '');
+    $base = pathinfo($main, PATHINFO_FILENAME);
+    if ($base === '' || !is_file(APP_ROOT . '/assets/aplus/auto/' . $base . '.webp')) {
+        return $cache[$id] = null;
+    }
+    $cat = category_index()[(int) ($p['category_id'] ?? 0)] ?? null;
+    if (!$cat) {
+        return $cache[$id] = null;
+    }
+    $path  = $cat['path'];
+    $parts = explode('/', $path);
+    $key2  = implode('/', array_slice($parts, 0, 2));
+    $set   = category_attribute_sets()[$key2] ?? null;
+    $pack  = category_packs()[$key2] ?? null;
+    $leaf  = category_leaf_notes()[$path] ?? null;
+    $links = category_attribute_links()[$key2] ?? [];
+    $name  = [(string) $p['title_en'], (string) ($p['title_bn'] ?: $p['title_en'])];
+    $catN  = (string) $cat['row']['name_en'];
+    $catBn = (string) ($cat['row']['name_bn'] ?? '') ?: $catN;
+    $guide = $links ? array_values($links)[0] : null;
+    $sec   = $cat['row'];
+    foreach (category_index() as $cv) {
+        if ($cv['path'] === $key2) {
+            $sec = $cv['row'];
+        }
+    }
+    $secN  = (string) $sec['name_en'];
+    $secBn = (string) ($sec['name_bn'] ?? '') ?: $secN;
+
+    $m = [];
+    $m[] = ['type' => 'hero', 'img' => $base . '.webp', 'alt' => $name, 'title' => $name,
+            'text' => [$leaf ?? ($pack['a'] ?? ($name[0] . ' on SaleBari.')), $leaf ?? ($pack['a'] ?? ($name[1] . ' সেলবাড়িতে।'))]];
+    if ($set) {
+        $icons = ['🔍', '📏', '⚙️', '🛡️', '🏷️'];
+        $items = [];
+        foreach (array_slice($set['attrs'], 0, 4) as $i => [$a, $v, $why]) {
+            $items[] = [$icons[$i] ?? '•', [$a, $a], [$why, $why]];
+        }
+        $m[] = ['type' => 'features', 'items' => $items];
+    }
+    if ($pack) {
+        $m[] = ['type' => 'split', 'img' => $main, 'side' => 'left', 'alt' => $name,
+                'title' => ['About ' . $secN, $secBn . ' সম্পর্কে'], 'text' => [$pack['a'], $pack['a']],
+                'link' => $guide ? [$guide[0], [$guide[1], $guide[1]]] : ['/' . $key2 . '/', ['All ' . $secN, 'সব ' . $secBn]]];
+    }
+    $m[] = ['type' => 'listings', 'title' => ['Compare with other ' . $secN, 'অন্য ' . $secBn . '-এর সাথে তুলনা'], 'category' => $key2];
+    $spec = [];
+    foreach (preg_split('/\r?\n/', (string) ($p['specs'] ?? '')) as $line) {
+        if (strpos($line, ':') !== false) {
+            [$k, $v] = array_map('trim', explode(':', $line, 2));
+            $spec[] = [[$k, $k], [$v, $v]];
+        }
+    }
+    $spec[] = [['Price', 'দাম'], [(string) $p['price_display'] ?: 'Ask the seller', (string) $p['price_display'] ?: 'বিক্রেতাকে জিজ্ঞাসা করুন']];
+    $spec[] = [['Availability', 'প্রাপ্যতা'], ($p['stock_status'] ?? '') === 'out' ? ['Out of stock: message the seller for the next batch', 'স্টকে নেই: পরের চালানের জন্য বিক্রেতাকে মেসেজ দিন'] : ['In stock', 'স্টকে আছে']];
+    $spec[] = [['Category', 'ক্যাটাগরি'], [$catN, $catBn]];
+    $m[] = ['type' => 'specs', 'title' => ['Key details', 'মূল তথ্য'], 'rows' => $spec];
+    if ($set) {
+        $rows = [];
+        foreach ($set['attrs'] as [$a, $v]) {
+            $rows[] = [[$a, $a], [$v, $v]];
+        }
+        $m[] = ['type' => 'specs', 'title' => ['What to check in ' . $secN, $secBn . '-এ কী দেখবেন'], 'rows' => $rows];
+    }
+    if (!empty($pack['t'])) {
+        $m[] = ['type' => 'steps', 'title' => ['Before you buy', 'কেনার আগে'], 'items' => array_map(function ($t) { return [$t, $t]; }, $pack['t'])];
+    }
+    $faq = [];
+    if (!empty($pack['q'])) {
+        $faq[] = [[$pack['q'], $pack['q']], [$pack['r'], $pack['r']]];
+    }
+    $faq[] = [['Is ' . $name[0] . ' available now?', $name[1] . ' কি এখন পাওয়া যাবে?'],
+              ($p['stock_status'] ?? '') === 'out'
+                ? ['It is out of stock at the moment. Message the seller on WhatsApp to ask when the next batch arrives or to reserve one.', 'এই মুহূর্তে স্টকে নেই। পরের চালান কবে আসবে বা আগে থেকে বুক করতে হোয়াটসঅ্যাপে বিক্রেতাকে মেসেজ দিন।']
+                : ['Yes, it is listed as in stock. Message the seller to confirm before you pay.', 'হ্যাঁ, স্টকে আছে বলে দেওয়া আছে। টাকা দেওয়ার আগে বিক্রেতাকে মেসেজ দিয়ে নিশ্চিত হোন।']];
+    $faq[] = [['How do I buy on SaleBari?', 'সেলবাড়িতে কীভাবে কিনব?'],
+              ['Contact the seller by call or WhatsApp from this page, agree the price and delivery, and pay the seller directly. Check the product before paying in full.', 'এই পেজ থেকে কল বা হোয়াটসঅ্যাপে বিক্রেতার সাথে যোগাযোগ করুন, দাম আর ডেলিভারি ঠিক করুন, আর সরাসরি বিক্রেতাকে টাকা দিন। পুরো টাকা দেওয়ার আগে পণ্য দেখে নিন।']];
+    $m[] = ['type' => 'faq', 'title' => ['Questions buyers ask', 'ক্রেতাদের প্রশ্ন'], 'items' => $faq];
+
+    return $cache[$id] = ['folder' => 'auto', 'modules' => $m];
 }
 
 /** Bilingual text: both languages in the markup, the site's language switch shows one. */
@@ -128,7 +222,8 @@ function aplus_html(array $p): string
     }
     $img = function (string $f, array $alt, string $cls = '') use ($a) {
         $lazy = $cls === 'eager' ? '' : ' loading="lazy"';
-        return '<img src="' . e(asset('assets/aplus/' . $a['folder'] . '/' . $f)) . '" alt="' . e($alt[0]) . '"' . $lazy . ' decoding="async">';
+        $src = strpos($f, 'assets/') === 0 ? $f : 'assets/aplus/' . $a['folder'] . '/' . $f;
+        return '<img src="' . e(asset($src)) . '" alt="' . e($alt[0]) . '"' . $lazy . ' decoding="async">';
     };
     $link = function (?array $l) {
         return $l ? '<a class="aplus-link" href="' . e(base_path() . $l[0]) . '">' . aplus_bi($l[1]) . ' →</a>' : '';
@@ -164,6 +259,31 @@ function aplus_html(array $p): string
                     $h .= '</tr>';
                 }
                 $h .= '</tbody></table></div>' . $link($m['link'] ?? null) . '</div>';
+                break;
+            case 'listings':
+                $ids = [];
+                foreach (category_index() as $cid => $cv) {
+                    if ($cv['path'] === $m['category'] || strpos($cv['path'], $m['category'] . '/') === 0) {
+                        $ids[] = (int) $cid;
+                    }
+                }
+                $list = [$p];
+                if ($ids) {
+                    $in = implode(',', array_fill(0, count($ids), '?'));
+                    $list = array_merge($list, rows("SELECT * FROM products WHERE status = 'active' AND id <> ? AND category_id IN ($in) ORDER BY id DESC LIMIT 5", array_merge([(int) $p['id']], $ids)));
+                }
+                if (count($list) < 2) {
+                    break;
+                }
+                $h .= '<div class="aplus-block"><h3>' . aplus_bi($m['title']) . '</h3><div class="aplus-scroll"><table class="aplus-compare"><thead><tr><th>' . aplus_bi(['Product', 'পণ্য']) . '</th><th>' . aplus_bi(['Type', 'ধরন']) . '</th><th>' . aplus_bi(['Price', 'দাম']) . '</th><th>' . aplus_bi(['Stock', 'স্টক']) . '</th></tr></thead><tbody>';
+                foreach ($list as $i => $o) {
+                    $oc = category_index()[(int) $o['category_id']]['row'] ?? null;
+                    $me = $i === 0 ? ' class="aplus-me"' : '';
+                    $h .= '<tr><th scope="row"' . $me . '>' . ($i === 0 ? aplus_bi([$o['title_en'] . ' (this)', ($o['title_bn'] ?: $o['title_en']) . ' (এটি)']) : '<a href="' . e(product_url($o)) . '">' . e($o['title_en']) . '</a>')
+                        . '</th><td' . $me . '>' . e($oc['name_en'] ?? '') . '</td><td' . $me . '>' . e((string) $o['price_display']) . '</td><td' . $me . '>'
+                        . (($o['stock_status'] ?? '') === 'out' ? aplus_bi(['Out of stock', 'স্টকে নেই']) : aplus_bi(['In stock', 'স্টকে আছে'])) . '</td></tr>';
+                }
+                $h .= '</tbody></table></div></div>';
                 break;
             case 'specs':
                 $h .= '<div class="aplus-block"><h3>' . aplus_bi($m['title']) . '</h3><table class="pp-spec-table">';
