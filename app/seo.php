@@ -191,6 +191,8 @@ function category_intro_html(array $cat, array $children, array $trail): string
     if ($custom !== '') {
         return nl2br(e($custom));
     }
+    $kwPath = category_url($cat);
+    $kwHtml = ($kw = category_keyword($kwPath)) !== null ? category_kw_intro($kw, category_lsi($kwPath)) : '';
     $name   = e($cat['name_en']);
     $parent = count($trail) > 1 ? $trail[count($trail) - 2] : null;
     $links  = [];
@@ -200,10 +202,10 @@ function category_intro_html(array $cat, array $children, array $trail): string
     $list = $links ? natural_list($links) : '';
     $tail = 'Compare prices from sellers across Bangladesh, open any listing to see photos and details, and message the seller directly on WhatsApp or by phone.';
     if ($children) {
-        return "<p>Looking for $name in Bangladesh? SaleBari brings together sellers of $list. $tail</p>";
+        return $kwHtml . "<p>SaleBari brings together sellers of $list. $tail</p>";
     }
     $in = $parent ? ' under <a href="' . e(category_url($parent)) . '">' . e($parent['name_en']) . '</a>' : '';
-    return "<p>Find $name$in on SaleBari, Bangladesh's digital bazaar. Browse the latest listings, check availability and price, and contact the seller directly. $tail</p>";
+    return $kwHtml . "<p>Find $name$in on SaleBari, Bangladesh's digital bazaar. Browse the latest listings, check availability and price, and contact the seller directly. $tail</p>";
 }
 
 /** Main categories (and their first few sub categories) as chips: internal links for directory pages. */

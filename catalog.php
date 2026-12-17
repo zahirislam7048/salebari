@@ -300,6 +300,7 @@ site_header($seoTitle, $head, false);
       <?php if ($cityPage): ?>
         <div class="catalog-intro"><p>These are <?= e($name) ?> listings from sellers in <?= e($cityPage['name']) ?>. Open any listing to see photos, price and details, then message the seller directly on WhatsApp or by phone. Looking elsewhere? Pick another city below, or <a href="<?= e(category_url($cat)) ?>">see all <?= e($name) ?> in Bangladesh</a>.</p></div>
       <?php else: ?>
+        <?php if ($h1Kw !== null): ?><h2 class="catalog-subheading"><?= e($h1Kw) ?>: What to Know</h2><?php endif; ?>
         <div class="catalog-intro"><?= category_intro_html($cat, $children, $trail) ?></div>
       <?php endif; ?>
       <?= category_guide_html($cat, $children, $trail, $cityPage['name'] ?? null) ?>

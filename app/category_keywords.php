@@ -266,3 +266,54 @@ function category_keyword(string $path): ?string
     }
     return category_keywords()[$path] ?? null;
 }
+
+/** Related (LSI) keywords for a category path, or []. */
+function category_lsi(string $path): array
+{
+    $bp = base_path();
+    if ($bp !== '' && strpos($path, $bp) === 0) {
+        $path = substr($path, strlen($bp));
+    }
+    return category_lsi_keywords()[$path] ?? [];
+}
+
+/** Keyword-led meta description: main keyword first, then as many related terms as fit in 160 characters. */
+function category_kw_description(string $kw, array $lsi): string
+{
+    $tail = ' on SaleBari, with photos, prices and direct seller contact.';
+    for ($n = min(3, count($lsi)); $n >= 0; $n--) {
+        $mid = $n ? '. Compare ' . implode(', ', array_map('lsi_display', array_slice($lsi, 0, $n))) . ' and more' : '. Compare offers from sellers across Bangladesh';
+        $d = $kw . ' ' . date('Y') . $mid . $tail;
+        if (mb_strlen($d) <= 160) {
+            return $d;
+        }
+    }
+    return trim_words($kw . ' ' . date('Y') . $tail, 160);
+}
+
+/** Opening sentences for a category intro that carry the main and related keywords. */
+function category_kw_intro(string $kw, array $lsi): string
+{
+    $s = '<p><strong>' . e($kw) . '</strong> on SaleBari: compare offers from sellers across Bangladesh, with photos, prices and direct contact in one place.';
+    if ($lsi) {
+        $s .= ' Buyers here also look for ' . e(natural_list(array_map('lsi_display', array_slice($lsi, 0, 4)))) . '.';
+    }
+    return $s . '</p>';
+}
+
+
+/** Related keyword as shown in text: place names capitalised, acronyms upper-case. */
+function lsi_display(string $k): string
+{
+    static $map = null;
+    if ($map === null) {
+        $map = [];
+        foreach (['bangladesh', 'dhaka', 'uttara', 'purbachal', 'dubai', 'chittagong', 'sylhet', 'teknaf', 'sajek', 'india', 'ramadan', 'rajuk', 'biman', 'saint', 'martin', "cox's", 'bazar', 'android', 'rail', 'sheba'] as $w) {
+            $map[$w] = ucfirst($w);
+        }
+        foreach (['ac', 'tv', 'led', 'cng', 'obd', 'dslr', 'mp3', 'ip', 'pabx', 'fm', 'hdmi', 'dj', 'sft', 'cft', 'vr', '3d'] as $w) {
+            $map[$w] = strtoupper($w);
+        }
+    }
+    return implode(' ', array_map(function ($w) use ($map) { return $map[$w] ?? $w; }, explode(' ', $k)));
+}

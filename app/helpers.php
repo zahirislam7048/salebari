@@ -604,6 +604,10 @@ function category_seo_description(array $cat, array $children, int $listingCount
     if (trim((string) ($cat['meta_description'] ?? '')) !== '') {
         return trim_words(fill_year(trim($cat['meta_description'])), 160);
     }
+    $kw = category_keyword(category_url($cat));
+    if ($kw !== null) {
+        return category_kw_description($kw, category_lsi(category_url($cat)));
+    }
     $name   = (string) $cat['name_en'];
     $year   = date('Y');
     $level  = (int) $cat['level'];
