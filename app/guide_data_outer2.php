@@ -93,7 +93,7 @@ function guide_pages_outer2(): array
                 ['Can a higher-watt charger damage my phone?', 'No. A good charger and phone agree on the power, so a 65W charger safely charges a phone that takes 25W. The risk comes from fake chargers, not from more watts.', 'বেশি ওয়াটের চার্জারে কি ফোন নষ্ট হয়?', 'না। ভালো চার্জার আর ফোন নিজেরা শক্তি ঠিক করে নেয়, তাই ৬৫W চার্জার ২৫W-এর ফোনকে নিরাপদে চার্জ করে। ঝুঁকি নকল চার্জারে, বেশি ওয়াটে নয়।'],
                 ['Does the cable matter?', 'Yes. Fast charging above 60W needs a cable rated for it, and a cheap cable can limit speed.', 'কেবল কি গুরুত্বপূর্ণ?', 'হ্যাঁ। ৬০W-এর বেশি ফাস্ট চার্জিংয়ে সেই মানের কেবল লাগে, আর সস্তা কেবলে গতি কমে যায়।'],
             ],
-            ['mobile-imei-registration-bangladesh'], ['cat:electronics/mobile-accessories', 'cat:electronics/mobile']),
+            ['check-phone-imei-bangladesh'], ['cat:electronics/mobile-accessories', 'cat:electronics/mobile']),
 
         'buying-a-used-camera' => sbg('electronics/camera-photo',
             ['Buying a used camera', 'পুরোনো ক্যামেরা কেনা'],

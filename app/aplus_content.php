@@ -223,7 +223,9 @@ function aplus_html(array $p): string
     $img = function (string $f, array $alt, string $cls = '') use ($a) {
         $lazy = $cls === 'eager' ? '' : ' loading="lazy"';
         $src = strpos($f, 'assets/') === 0 ? $f : 'assets/aplus/' . $a['folder'] . '/' . $f;
-        return '<img src="' . e(asset($src)) . '" alt="' . e($alt[0]) . '"' . $lazy . ' decoding="async">';
+        $dim = @getimagesize(dirname(__DIR__) . '/' . ltrim($src, '/'));
+        $wh  = $dim ? ' width="' . (int) $dim[0] . '" height="' . (int) $dim[1] . '"' : '';
+        return '<img src="' . e(asset($src)) . '" alt="' . e($alt[0]) . '"' . $wh . $lazy . ' decoding="async">';
     };
     $link = function (?array $l) {
         return $l ? '<a class="aplus-link" href="' . e(base_path() . $l[0]) . '">' . aplus_bi($l[1]) . ' →</a>' : '';

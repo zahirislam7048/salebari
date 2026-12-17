@@ -231,7 +231,7 @@ if ($brand) {
           <a class="product-card" href="<?= e(product_url($prod)) ?>" style="text-decoration:none;color:inherit;display:block">
             <div class="product-media grad-1">
               <?= stock_card_badge($prod) ?>
-              <?php if ($pimgs): ?><img src="<?= e(asset($pimgs[0])) ?>" alt="<?= e($prod['title_en']) ?>" loading="lazy"><?php else: ?><span>🛒</span><?php endif; ?>
+              <?php if ($pimgs): ?><img src="<?= e(asset($pimgs[0])) ?>" alt="<?= e($prod['title_en']) ?>" width="400" height="300" loading="lazy"><?php else: ?><span>🛒</span><?php endif; ?>
             </div>
             <div class="product-body">
               <h3 class="product-title"><?= e($prod['title_en']) ?></h3>

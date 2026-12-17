@@ -85,7 +85,7 @@ foreach ($faq as $items) {
     }
 }
 $origin = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'salebari.com');
-$head = seo_meta(['title' => 'Help Center — SaleBari', 'description' => 'SaleBari Help Center: how to buy, how to open a stall, seller packages, account help, safety tips and how to contact us on WhatsApp or phone.', 'url' => base_path() . '/help/'])
+$head = seo_meta(['title' => 'Help Center — How to Buy and Sell on SaleBari', 'description' => 'SaleBari Help Center: how to buy, how to open a stall, seller packages, account help, safety tips and how to contact us on WhatsApp or phone.', 'url' => base_path() . '/help/'])
     . ld_script($ld, ld_breadcrumb([['name' => 'Home', 'url' => base_path() . '/'], ['name' => 'Help Center']]));
 
 $groupLabels = [
@@ -95,7 +95,7 @@ $groupLabels = [
     'Safety'  => ['Safety & privacy', 'নিরাপত্তা ও গোপনীয়তা'],
 ];
 
-site_header('Help Center', $head, false);
+site_header('Help Center — How to Buy and Sell', $head, false);
 ?>
 <section class="section category-page help-page">
   <div class="wrap">

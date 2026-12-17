@@ -4,7 +4,7 @@ require __DIR__ . '/../app/bootstrap.php';
 $nums  = site_numbers();
 $email = setting('contact_email', 'en', 'salebarirealestate@gmail.com');
 $origin = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'salebari.com');
-$head = seo_meta(['title' => 'Return and Refund Policy — SaleBari', 'description' => 'SaleBari Return and Refund Policy: how returns and refunds work when you buy from a seller, and how refunds work for seller package fees.', 'url' => base_path() . '/return-and-refund-policy/']);
+$head = seo_meta(['title' => 'Return and Refund Policy — SaleBari', 'description' => 'SaleBari Return and Refund Policy: how returns and refunds work when you buy from a seller, and how refunds work for seller package fees.', 'url' => base_path() . '/return-and-refund-policy/']) . ld_script(ld_breadcrumb([['name' => 'Home', 'url' => base_path() . '/'], ['name' => 'Return and Refund Policy', 'url' => base_path() . '/return-and-refund-policy/']]));
 
 $contact = function () use ($nums, $email) {
     $parts = [];

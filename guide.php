@@ -28,7 +28,7 @@ if ($slug === '') {
     $selfPath = guide_url();
     $reqPath  = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
     if ($reqPath !== $selfPath) { header('Location: ' . $selfPath, true, 301); exit; }
-    $title = "Buying Guides for Bangladesh $year: Property, Electronics, Vehicles and More — SaleBari";
+    $title = "Buying Guides for Bangladesh $year: Property, Electronics & More — SaleBari";
     $descr = 'Plain-language buying guides for Bangladesh: buying a flat or land, AC size for your room, checking a phone\'s IMEI, used vehicle papers, livestock age and verifying a Hajj or Umrah agency, with calculators.';
     $head  = seo_meta(['title' => $title, 'description' => $descr, 'url' => $selfPath]) . ld_script(ld_breadcrumb(array_merge($crumbs, [])));
     site_header(str_replace(' — SaleBari', '', $title), $head, false);
@@ -83,7 +83,7 @@ $selfPath = guide_url($slug);
 $reqPath  = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
 if ($reqPath !== $selfPath) { header('Location: ' . $selfPath, true, 301); exit; }
 
-$title = $g['title'] . " ($year) — SaleBari";
+$title = (mb_strlen($g['title']) > 57 ? $g['title'] : $g['title'] . " ($year)") . " — SaleBari";
 $faqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(function ($f) {
     return ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]];
 }, $g['faq'])];

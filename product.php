@@ -138,7 +138,7 @@ $waIcon    = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor
 
 $priceNum  = $product ? track_price($product['price_display']) : null;
 $seoName   = $product ? ($product['meta_title'] ?: ($priceNum !== null ? $product['title_en'] . ' Price in Bangladesh' : $product['title_en'])) : '';
-$pageTitle = $product ? $seoName . ' — SaleBari' : 'Product not found — SaleBari';
+$pageTitle = $product ? seo_title($seoName) : 'Product not found — SaleBari';
 $pageDesc  = '';
 if ($product) {
     $pageDesc = trim((string) $product['meta_description']) !== '' ? (string) $product['meta_description'] : seo_clean(
@@ -300,7 +300,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
       <div class="pp-panel">
         <div class="pp-gallery-main" id="ppMainImage">
           <?php if ($images): ?>
-            <img src="<?= e(asset($images[0])) ?>" alt="<?= e($product['title_en']) ?>" id="ppMainImg" fetchpriority="high" decoding="async">
+            <?php $ppDim = @getimagesize(__DIR__ . '/' . ltrim((string) $images[0], '/')); ?><img src="<?= e(asset($images[0])) ?>" alt="<?= e($product['title_en']) ?>"<?= $ppDim ? ' width="' . (int) $ppDim[0] . '" height="' . (int) $ppDim[1] . '"' : '' ?> id="ppMainImg" fetchpriority="high" decoding="async">
           <?php else: ?>
             <span>🛒</span>
           <?php endif; ?>
@@ -309,7 +309,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
           <div class="pp-thumbs">
             <?php foreach ($images as $i => $img): ?>
               <button type="button" class="pp-thumb <?= $i === 0 ? 'active' : '' ?>" data-src="<?= e(asset($img)) ?>">
-                <img src="<?= e(asset($img)) ?>" alt="" loading="lazy" decoding="async">
+                <img src="<?= e(asset($img)) ?>" alt="" width="80" height="80" loading="lazy" decoding="async">
               </button>
             <?php endforeach; ?>
           </div>
@@ -490,7 +490,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
             <a class="product-card" href="<?= e(product_url($s)) ?>" style="text-decoration:none;color:inherit;display:block">
               <div class="product-media grad-1">
                 <?= stock_card_badge($s) ?>
-                <?php if ($simgs): ?><img src="<?= e(asset($simgs[0])) ?>" alt="<?= e($s['title_en']) ?>" loading="lazy"><?php else: ?><span>🛒</span><?php endif; ?>
+                <?php if ($simgs): ?><img src="<?= e(asset($simgs[0])) ?>" alt="<?= e($s['title_en']) ?>" width="400" height="300" loading="lazy"><?php else: ?><span>🛒</span><?php endif; ?>
               </div>
               <div class="product-body">
                 <p class="product-stall"><?= e($category['name_en'] ?? '') ?></p>
@@ -512,7 +512,7 @@ $relatedCats = $category ? related_categories($category, 8) : [];
               <a class="product-card" href="<?= e(product_url($ms)) ?>" style="text-decoration:none;color:inherit;display:block">
                 <div class="product-media grad-1">
                   <?= stock_card_badge($ms) ?>
-                  <?php if ($mimgs): ?><img src="<?= e(asset($mimgs[0])) ?>" alt="<?= e($ms['title_en']) ?>" loading="lazy"><?php else: ?><span>🛒</span><?php endif; ?>
+                  <?php if ($mimgs): ?><img src="<?= e(asset($mimgs[0])) ?>" alt="<?= e($ms['title_en']) ?>" width="400" height="300" loading="lazy"><?php else: ?><span>🛒</span><?php endif; ?>
                 </div>
                 <div class="product-body">
                   <h3 class="product-title"><?= e($ms['title_en']) ?></h3>

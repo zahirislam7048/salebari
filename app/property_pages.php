@@ -234,7 +234,7 @@ function property_card_html(array $p, string $icon): string
 {
     $imgs = json_decode((string) $p['images'], true) ?: [];
     $h  = '<div class="card-wrap"><a class="listing-card" href="' . e(product_url($p)) . '"><div class="listing-card-media">' . stock_card_badge($p);
-    $h .= $imgs ? '<img src="' . e(asset($imgs[0])) . '" alt="' . e($p['title_en']) . '" loading="lazy">' : e($icon);
+    $h .= $imgs ? '<img src="' . e(asset($imgs[0])) . '" alt="' . e($p['title_en']) . '" width="400" height="300" loading="lazy">' : e($icon);
     $h .= '</div><div class="listing-card-body"><h3 class="listing-card-title">' . e($p['title_en']) . '</h3>';
     if ($p['price_display']) {
         $h .= '<div class="listing-card-price">' . e($p['price_display']) . '</div>';

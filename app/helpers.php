@@ -1,6 +1,13 @@
 <?php
 /* Small helpers shared by every page. */
 
+/** Page title with the brand suffix, dropped when the whole title would pass 65 characters. */
+function seo_title(string $t): string
+{
+    $full = $t . ' — SaleBari';
+    return mb_strlen($full) > 65 ? $t : $full;
+}
+
 function e($v): string
 {
     return htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

@@ -62,6 +62,7 @@ if (preg_match('#^/(flat|apartment|land)-for-sale(?:-in-([a-z0-9-]+))?/?$#', $pa
     return true;
 }
 
+if (preg_match('#^/blog/?$#', $path)) { header('Location: /blog.php', true, 301); return true; }
 if (preg_match('#^/guides/?$#', $path)) {
     $_SERVER['SCRIPT_NAME'] = '/guide.php';
     chdir(__DIR__);

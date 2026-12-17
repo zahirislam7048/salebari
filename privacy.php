@@ -2,7 +2,7 @@
 require __DIR__ . '/app/bootstrap.php';
 
 $phones = site_numbers();
-site_header('Privacy Policy', seo_meta(['title' => 'Privacy Policy — SaleBari', 'description' => 'How SaleBari uses cookies, analytics and advertising tools, and the choices you have.', 'url' => base_path() . '/privacy.php']), false);
+site_header('Privacy Policy', seo_meta(['title' => 'Privacy Policy — SaleBari', 'description' => 'How SaleBari uses cookies, analytics and advertising tools, and the choices you have.', 'url' => base_path() . '/privacy.php']) . ld_script(ld_breadcrumb([['name' => 'Home', 'url' => base_path() . '/'], ['name' => 'Privacy Policy', 'url' => base_path() . '/privacy.php']])), false);
 ?>
 <section class="section category-page">
   <div class="wrap">

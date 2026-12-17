@@ -11,7 +11,7 @@ function site_header(string $title, string $extraHead = '', bool $noindex = true
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <?= $noindex ? '<meta name="robots" content="noindex">' : '' ?>
-<title><?= e($title) ?> — SaleBari</title>
+<title><?= e(seo_title($title)) ?></title>
 <link rel="icon" type="image/svg+xml" href="<?= base_path() ?>/assets/favicon.svg">
 <link rel="manifest" href="<?= base_path() ?>/manifest.webmanifest">
 <link rel="apple-touch-icon" href="<?= base_path() ?>/assets/apple-touch-icon.png">
@@ -134,7 +134,7 @@ function site_footer(string $afterScripts = ''): void
       <a href="<?= base_path() ?>/market/list/" data-i18n="footer.shoppingMall">Shopping Mall</a>
       <a href="<?= base_path() ?>/index.html#deals" data-i18n="deals.tag">Today's Deals</a>
       <a href="<?= base_path() ?>/real-estate/" data-i18n="cat.realestate">Real Estate</a>
-      <a href="<?= base_path() ?>/list/" data-i18n="footer.brands">Brands</a>
+      <a href="<?= base_path() ?>/brand/list/" data-i18n="footer.brands">Brands</a>
       <a href="<?= base_path() ?>/blog.php" data-i18n="footer.blog">Blog</a>
       <a href="<?= base_path() ?>/guides/" data-i18n="footer.guides">Guides</a>
     </div>

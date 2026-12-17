@@ -265,7 +265,7 @@ site_header($seoTitle, $head, false);
           <a class="listing-card" href="<?= e(product_url($p)) ?>">
             <div class="listing-card-media">
               <?= stock_card_badge($p) ?>
-              <?php if ($imgs): ?><img src="<?= e(asset($imgs[0])) ?>" alt="<?= e($p['title_en']) ?>" loading="lazy"><?php else: ?><?= e($icon) ?><?php endif; ?>
+              <?php if ($imgs): ?><img src="<?= e(asset($imgs[0])) ?>" alt="<?= e($p['title_en']) ?>" width="400" height="300" loading="lazy"><?php else: ?><?= e($icon) ?><?php endif; ?>
             </div>
             <div class="listing-card-body">
               <h3 class="listing-card-title"><?= e($p['title_en']) ?></h3>
