@@ -3,7 +3,7 @@
 
    To go back to it: paste this :root block over the colour variables at the top of
    css/style.css, or restore the files from git:
-       git checkout theme-midnight-emerald -- css/style.css index.html package.html offline.html app/seo.php
+       git checkout 1411df20830b6b41dedcac2b517fe797b00cf700 -- css/style.css index.html package.html offline.html app/seo.php
    The browser bar colour (theme-color #0F2A24) is in index.html, package.html and app/seo.php;
    offline.html repeats the colours inline.
    (This file is not loaded by the site; it is a reference copy.) */
