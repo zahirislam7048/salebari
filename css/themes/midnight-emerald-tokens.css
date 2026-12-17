@@ -1,0 +1,22 @@
+/* SaleBari "Midnight Emerald & Champagne" colour scheme — deep green ink on warm paper
+   with a champagne-gold accent. The live scheme as of 2026-12-17, saved before any change.
+
+   To go back to it: paste this :root block over the colour variables at the top of
+   css/style.css, or restore the files from git:
+       git checkout theme-midnight-emerald -- css/style.css index.html package.html offline.html app/seo.php
+   The browser bar colour (theme-color #0F2A24) is in index.html, package.html and app/seo.php;
+   offline.html repeats the colours inline.
+   (This file is not loaded by the site; it is a reference copy.) */
+:root {
+  --paper: #FAF7F0;
+  --paper-warm: #F1EBDD;
+  --ink: #0F2A24;
+  --ink-soft: #55635C;
+  --ink-deep: #0A1D19;
+  --gold: #C9A961;
+  --gold-deep: #8F7335;
+  --market-green: #2E7D5B;
+  --line: rgba(15, 42, 36, 0.14);
+  --shadow-card: 0 6px 20px rgba(15, 42, 36, 0.09);
+  --shadow-lift: 0 16px 40px rgba(15, 42, 36, 0.18);
+}
