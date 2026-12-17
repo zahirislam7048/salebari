@@ -51,7 +51,7 @@ function seo_meta(array $o): string
     $h .= '<link rel="canonical" href="' . e($url) . '">' . "\n";
     if (!empty($o['prev'])) $h .= '<link rel="prev" href="' . e(abs_url($o['prev'])) . '">' . "\n";
     if (!empty($o['next'])) $h .= '<link rel="next" href="' . e(abs_url($o['next'])) . '">' . "\n";
-    $h .= '<meta name="theme-color" content="#171717">' . "\n";
+    $h .= '<meta name="theme-color" content="#2D493B">' . "\n";
     $h .= '<meta property="og:site_name" content="SaleBari">' . "\n";
     $h .= '<meta property="og:type" content="' . e($type) . '">' . "\n";
     $h .= '<meta property="og:title" content="' . e($title) . '">' . "\n";
