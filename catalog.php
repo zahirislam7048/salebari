@@ -214,7 +214,12 @@ site_header($seoTitle, $head, false);
     </nav>
 
     <div class="listing-page-header">
+      <?php $h1Kw = $cityPage ? null : category_keyword(category_url($cat)); ?>
+      <?php if ($h1Kw !== null): ?>
+      <h1 class="listing-page-title"><span data-lang="en"><?= e($h1Kw) ?></span><span data-lang="bn"><?= e($cat['name_bn'] ?: $name) ?></span></h1>
+      <?php else: ?>
       <h1 class="listing-page-title"<?= $cityPage ? '' : ' data-i18n="cn.' . (int) $cat['id'] . '"' ?>><?= e($headingName) ?></h1>
+      <?php endif; ?>
       <p class="listing-page-stat"><?= $total ?> <?= $total === 1 ? 'listing' : 'listings' ?></p>
     </div>
 

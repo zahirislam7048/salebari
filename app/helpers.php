@@ -582,6 +582,10 @@ function category_seo_title(array $cat): string
     if (trim((string) ($cat['meta_title'] ?? '')) !== '') {
         return fill_year(trim($cat['meta_title']));
     }
+    $kw = category_keyword(category_url($cat));
+    if ($kw !== null) {
+        return preg_match('/\b(Today|Calculator)\b/', $kw) ? $kw : $kw . ' ' . date('Y');
+    }
     $name = (string) $cat['name_en'];
     $year = date('Y');
     if (stripos($name, 'other ') === 0) {
