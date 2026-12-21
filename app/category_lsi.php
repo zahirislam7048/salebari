@@ -254,5 +254,16 @@ function category_lsi_keywords(): array
         '/export/' => ['leather goods exporter', 'jute products exporter', 'export items of bangladesh', 'wholesale supplier in bangladesh'],
         '/export/leather-items/' => ['leather bag manufacturer', 'leather wallet wholesale', 'genuine leather shoes', 'leather goods exporter in bangladesh'],
         '/export/jute-items/' => ['jute bag manufacturer', 'jute bag wholesale', 'jute handicrafts', 'eco friendly jute products'],
+        '/export/jute-items/rugs/' => ['braided jute rug', 'natural fiber area rug', 'handwoven jute rug', 'jute rug wholesale'],
+        '/export/jute-items/carpets/' => ['jute carpet manufacturer', 'jute floor carpet', 'eco friendly carpet', 'jute carpet export'],
+        '/export/jute-items/placemats/' => ['jute table mat', 'round jute placemat', 'dining table placemat', 'jute placemat wholesale'],
+        '/export/jute-items/bags/' => ['jute shopping bag', 'jute tote bag', 'jute bag manufacturer', 'jute bag wholesale'],
+        '/export/jute-items/sacks-hessian/' => ['hessian cloth', 'jute bag for rice', 'gunny bag', 'jute sack manufacturer'],
+        '/export/jute-items/yarn-twine/' => ['jute twine', 'jute rope', 'jute yarn exporter', 'sutli price'],
+        '/export/jute-items/home-decor/' => ['jute wall hanging', 'jute lampshade', 'jute shika', 'jute handicrafts'],
+        '/export/jute-items/baskets-storage/' => ['jute storage basket', 'jute planter', 'laundry basket', 'jute basket wholesale'],
+        '/export/jute-items/fashion-accessories/' => ['jute sandals', 'jute shoes', 'jute jewellery', 'jute hat'],
+        '/export/jute-items/fabric-diversified/' => ['jute fabric', 'jute geotextile', 'jute packaging', 'jute diversified products exporter'],
+        '/export/jute-items/raw-jute-fiber/' => ['jute fiber', 'raw jute exporter', 'tossa jute', 'jute stick'],
     ];
 }

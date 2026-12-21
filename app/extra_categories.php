@@ -211,6 +211,17 @@ function extra_category_definitions(): array
         'export' => [null, 'Export', 'রপ্তানি', '🚢'],
         'exportLeatherItems' => ['export', 'Leather Items', 'চামড়াজাত পণ্য', '👜'],
         'exportJuteItems' => ['export', 'Jute Items', 'পাটজাত পণ্য', '🧺'],
+        'exportJuteRugs' => ['exportJuteItems', 'Jute Rugs', 'পাটের রাগ', '🟫'],
+        'exportJuteCarpets' => ['exportJuteItems', 'Jute Carpets', 'পাটের কার্পেট', '🧶'],
+        'exportJutePlacemats' => ['exportJuteItems', 'Jute Placemats', 'পাটের প্লেসম্যাট', '🍽️'],
+        'exportJuteBags' => ['exportJuteItems', 'Jute Bags', 'পাটের ব্যাগ', '👜', 'bags'],
+        'exportJuteSacks' => ['exportJuteItems', 'Jute Sacks & Hessian', 'পাটের বস্তা ও চট', '🛍️', 'sacks-hessian'],
+        'exportJuteYarn' => ['exportJuteItems', 'Jute Yarn & Twine', 'পাটের সুতা ও দড়ি', '🧵', 'yarn-twine'],
+        'exportJuteDecor' => ['exportJuteItems', 'Jute Home Decor', 'পাটের ঘর সাজানোর পণ্য', '🏠', 'home-decor'],
+        'exportJuteBaskets' => ['exportJuteItems', 'Jute Baskets & Storage', 'পাটের ঝুড়ি ও স্টোরেজ', '🧺', 'baskets-storage'],
+        'exportJuteFashion' => ['exportJuteItems', 'Jute Fashion & Accessories', 'পাটের ফ্যাশন পণ্য', '👡', 'fashion-accessories'],
+        'exportJuteFabric' => ['exportJuteItems', 'Jute Fabric & Diversified Products', 'পাটের কাপড় ও বহুমুখী পণ্য', '🧵', 'fabric-diversified'],
+        'exportJuteRaw' => ['exportJuteItems', 'Raw Jute & Jute Fiber', 'কাঁচা পাট ও আঁশ', '🌾', 'raw-jute-fiber'],
     ];
 }
 
@@ -253,14 +264,14 @@ function add_extra_categories(): void
 function ensure_extra_categories(): void
 {
     try {
-        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v4'")) {
+        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v6'")) {
             return;
         }
         if ((int) scalar('SELECT COUNT(*) FROM categories') === 0) {
             return; // fresh install: the seeder adds them
         }
         add_extra_categories();
-        insert('settings', ['k' => 'extra_cats_v4', 'v_en' => '1', 'v_bn' => null]);
+        insert('settings', ['k' => 'extra_cats_v6', 'v_en' => '1', 'v_bn' => null]);
     } catch (Throwable $e) {
         error_log('SaleBari ensure_extra_categories: ' . $e->getMessage());
     }

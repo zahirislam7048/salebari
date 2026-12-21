@@ -257,6 +257,17 @@ function category_keywords(): array
         '/export/' => 'Export Products from Bangladesh',
         '/export/leather-items/' => 'Leather Products Export from Bangladesh',
         '/export/jute-items/' => 'Jute Products Export from Bangladesh',
+        '/export/jute-items/rugs/' => 'Jute Rugs from Bangladesh',
+        '/export/jute-items/carpets/' => 'Jute Carpet Price in Bangladesh',
+        '/export/jute-items/placemats/' => 'Jute Placemats from Bangladesh',
+        '/export/jute-items/bags/' => 'Jute Bag Price in Bangladesh',
+        '/export/jute-items/sacks-hessian/' => 'Jute Sack Price in Bangladesh',
+        '/export/jute-items/yarn-twine/' => 'Jute Yarn Price in Bangladesh',
+        '/export/jute-items/home-decor/' => 'Jute Home Decor Items',
+        '/export/jute-items/baskets-storage/' => 'Jute Baskets in Bangladesh',
+        '/export/jute-items/fashion-accessories/' => 'Jute Fashion Products in Bangladesh',
+        '/export/jute-items/fabric-diversified/' => 'Jute Diversified Products in Bangladesh',
+        '/export/jute-items/raw-jute-fiber/' => 'Raw Jute Price in Bangladesh',
     ];
 }
 
