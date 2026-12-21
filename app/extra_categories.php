@@ -222,6 +222,14 @@ function extra_category_definitions(): array
         'exportJuteFashion' => ['exportJuteItems', 'Jute Fashion & Accessories', 'পাটের ফ্যাশন পণ্য', '👡', 'fashion-accessories'],
         'exportJuteFabric' => ['exportJuteItems', 'Jute Fabric & Diversified Products', 'পাটের কাপড় ও বহুমুখী পণ্য', '🧵', 'fabric-diversified'],
         'exportJuteRaw' => ['exportJuteItems', 'Raw Jute & Jute Fiber', 'কাঁচা পাট ও আঁশ', '🌾', 'raw-jute-fiber'],
+        'exportLeatherFootwear' => ['exportLeatherItems', 'Leather Footwear', 'চামড়ার জুতা', '👞', 'footwear'],
+        'exportLeatherBags' => ['exportLeatherItems', 'Leather Bags', 'চামড়ার ব্যাগ', '👜', 'bags'],
+        'exportLeatherWallets' => ['exportLeatherItems', 'Wallets & Small Goods', 'মানিব্যাগ ও ছোট পণ্য', '👛', 'wallets-small-goods'],
+        'exportLeatherBelts' => ['exportLeatherItems', 'Leather Belts', 'চামড়ার বেল্ট', '🪢', 'belts'],
+        'exportLeatherApparel' => ['exportLeatherItems', 'Leather Jackets & Apparel', 'চামড়ার জ্যাকেট ও পোশাক', '🧥', 'jackets-apparel'],
+        'exportLeatherGloves' => ['exportLeatherItems', 'Leather Gloves', 'চামড়ার গ্লাভস', '🧤', 'gloves'],
+        'exportLeatherFinished' => ['exportLeatherItems', 'Finished Leather', 'প্রক্রিয়াজাত চামড়া', '🐄', 'finished-leather'],
+        'exportLeatherDecor' => ['exportLeatherItems', 'Leather Home Decor', 'চামড়ার ঘর সাজানোর পণ্য', '🏠', 'home-decor'],
     ];
 }
 
@@ -264,14 +272,14 @@ function add_extra_categories(): void
 function ensure_extra_categories(): void
 {
     try {
-        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v6'")) {
+        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v7'")) {
             return;
         }
         if ((int) scalar('SELECT COUNT(*) FROM categories') === 0) {
             return; // fresh install: the seeder adds them
         }
         add_extra_categories();
-        insert('settings', ['k' => 'extra_cats_v6', 'v_en' => '1', 'v_bn' => null]);
+        insert('settings', ['k' => 'extra_cats_v7', 'v_en' => '1', 'v_bn' => null]);
     } catch (Throwable $e) {
         error_log('SaleBari ensure_extra_categories: ' . $e->getMessage());
     }
