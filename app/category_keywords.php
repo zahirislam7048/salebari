@@ -257,6 +257,9 @@ function category_keywords(): array
         '/export/' => 'Export Products from Bangladesh',
         '/export/leather-items/' => 'Leather Products Export from Bangladesh',
         '/export/jute-items/' => 'Jute Products Export from Bangladesh',
+        '/export/jute-items/rugs/' => 'Jute Rugs from Bangladesh',
+        '/export/jute-items/carpets/' => 'Jute Carpet Price in Bangladesh',
+        '/export/jute-items/placemats/' => 'Jute Placemats from Bangladesh',
     ];
 }
 

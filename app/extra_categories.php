@@ -211,6 +211,9 @@ function extra_category_definitions(): array
         'export' => [null, 'Export', 'রপ্তানি', '🚢'],
         'exportLeatherItems' => ['export', 'Leather Items', 'চামড়াজাত পণ্য', '👜'],
         'exportJuteItems' => ['export', 'Jute Items', 'পাটজাত পণ্য', '🧺'],
+        'exportJuteRugs' => ['exportJuteItems', 'Jute Rugs', 'পাটের রাগ', '🟫'],
+        'exportJuteCarpets' => ['exportJuteItems', 'Jute Carpets', 'পাটের কার্পেট', '🧶'],
+        'exportJutePlacemats' => ['exportJuteItems', 'Jute Placemats', 'পাটের প্লেসম্যাট', '🍽️'],
     ];
 }
 
@@ -253,14 +256,14 @@ function add_extra_categories(): void
 function ensure_extra_categories(): void
 {
     try {
-        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v4'")) {
+        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v5'")) {
             return;
         }
         if ((int) scalar('SELECT COUNT(*) FROM categories') === 0) {
             return; // fresh install: the seeder adds them
         }
         add_extra_categories();
-        insert('settings', ['k' => 'extra_cats_v4', 'v_en' => '1', 'v_bn' => null]);
+        insert('settings', ['k' => 'extra_cats_v5', 'v_en' => '1', 'v_bn' => null]);
     } catch (Throwable $e) {
         error_log('SaleBari ensure_extra_categories: ' . $e->getMessage());
     }

@@ -254,5 +254,8 @@ function category_lsi_keywords(): array
         '/export/' => ['leather goods exporter', 'jute products exporter', 'export items of bangladesh', 'wholesale supplier in bangladesh'],
         '/export/leather-items/' => ['leather bag manufacturer', 'leather wallet wholesale', 'genuine leather shoes', 'leather goods exporter in bangladesh'],
         '/export/jute-items/' => ['jute bag manufacturer', 'jute bag wholesale', 'jute handicrafts', 'eco friendly jute products'],
+        '/export/jute-items/rugs/' => ['braided jute rug', 'natural fiber area rug', 'handwoven jute rug', 'jute rug wholesale'],
+        '/export/jute-items/carpets/' => ['jute carpet manufacturer', 'jute floor carpet', 'eco friendly carpet', 'jute carpet export'],
+        '/export/jute-items/placemats/' => ['jute table mat', 'round jute placemat', 'dining table placemat', 'jute placemat wholesale'],
     ];
 }
