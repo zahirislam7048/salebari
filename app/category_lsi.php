@@ -251,5 +251,8 @@ function category_lsi_keywords(): array
         '/electronics/portable-media/ipod-player/' => ['best ipod player brand', 'ipod player shop in dhaka', 'original ipod player', 'used ipod player for sale'],
         '/electronics/portable-media/calculator/' => ['calculator', 'how to use calculator', 'calculator chart'],
         '/electronics/radio/' => ['fm radio price', 'portable radio', 'rechargeable radio', 'old radio'],
+        '/export/' => ['leather goods exporter', 'jute products exporter', 'export items of bangladesh', 'wholesale supplier in bangladesh'],
+        '/export/leather-items/' => ['leather bag manufacturer', 'leather wallet wholesale', 'genuine leather shoes', 'leather goods exporter in bangladesh'],
+        '/export/jute-items/' => ['jute bag manufacturer', 'jute bag wholesale', 'jute handicrafts', 'eco friendly jute products'],
     ];
 }

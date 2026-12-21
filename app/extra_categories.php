@@ -206,6 +206,11 @@ function extra_category_definitions(): array
         'portableMediaIpodPlayer' => ['portableMedia', 'iPod Player', 'আইপড প্লেয়ার', '🎶'],
         'portableMediaCalculator' => ['portableMedia', 'Calculator', 'ক্যালকুলেটর', '🧮'],
         'radio' => ['electronics', 'Radio', 'রেডিও', '📻'],
+
+        // Export
+        'export' => [null, 'Export', 'রপ্তানি', '🚢'],
+        'exportLeatherItems' => ['export', 'Leather Items', 'চামড়াজাত পণ্য', '👜'],
+        'exportJuteItems' => ['export', 'Jute Items', 'পাটজাত পণ্য', '🧺'],
     ];
 }
 
@@ -248,14 +253,14 @@ function add_extra_categories(): void
 function ensure_extra_categories(): void
 {
     try {
-        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v3'")) {
+        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v4'")) {
             return;
         }
         if ((int) scalar('SELECT COUNT(*) FROM categories') === 0) {
             return; // fresh install: the seeder adds them
         }
         add_extra_categories();
-        insert('settings', ['k' => 'extra_cats_v3', 'v_en' => '1', 'v_bn' => null]);
+        insert('settings', ['k' => 'extra_cats_v4', 'v_en' => '1', 'v_bn' => null]);
     } catch (Throwable $e) {
         error_log('SaleBari ensure_extra_categories: ' . $e->getMessage());
     }

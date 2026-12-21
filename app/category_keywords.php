@@ -254,6 +254,9 @@ function category_keywords(): array
         '/electronics/portable-media/ipod-player/' => 'iPod Player Price in Bangladesh',
         '/electronics/portable-media/calculator/' => 'Calculator Price in Bangladesh',
         '/electronics/radio/' => 'Radio Price in Bangladesh',
+        '/export/' => 'Export Products from Bangladesh',
+        '/export/leather-items/' => 'Leather Products Export from Bangladesh',
+        '/export/jute-items/' => 'Jute Products Export from Bangladesh',
     ];
 }
 
