@@ -230,6 +230,19 @@ function extra_category_definitions(): array
         'exportLeatherGloves' => ['exportLeatherItems', 'Leather Gloves', 'চামড়ার গ্লাভস', '🧤', 'gloves'],
         'exportLeatherFinished' => ['exportLeatherItems', 'Finished Leather', 'প্রক্রিয়াজাত চামড়া', '🐄', 'finished-leather'],
         'exportLeatherDecor' => ['exportLeatherItems', 'Leather Home Decor', 'চামড়ার ঘর সাজানোর পণ্য', '🏠', 'home-decor'],
+        'carbikeCars' => ['carbike', 'Cars', 'গাড়ি', '🚗', 'cars'],
+        'carbikeMotorcycles' => ['carbike', 'Motorcycles & Scooters', 'মোটরসাইকেল ও স্কুটার', '🏍️', 'motorcycles-scooters'],
+        'carbikeBuses' => ['carbike', 'Buses and Microbuses', 'বাস ও মাইক্রোবাস', '🚌', 'buses-microbuses'],
+        'carbikeTrucks' => ['carbike', 'Trucks and Trailers', 'ট্রাক ও ট্রেইলার', '🚚', 'trucks-trailers'],
+        'carbikeMachinery' => ['carbike', 'Construction & Heavy Machinery', 'নির্মাণ ও ভারী যন্ত্রপাতি', '🚜', 'construction-heavy-machinery'],
+        'carbikeBoats' => ['carbike', 'Watercraft & Boats', 'নৌযান ও নৌকা', '🚤', 'watercraft-boats'],
+        'carbikeMobility' => ['carbike', 'Personal Mobility', 'ব্যক্তিগত যানবাহন', '🛴', 'personal-mobility'],
+        'carbikeServices' => ['carbike', 'Auto Services', 'অটো সার্ভিস', '🔧', 'auto-services'],
+        'carbikeSvcRepair' => ['carbikeServices', 'Car Repair', 'গাড়ি মেরামত', '🛠️', 'car-repair'],
+        'carbikeSvcTuning' => ['carbikeServices', 'Tuning Services', 'টিউনিং সার্ভিস', '⚙️', 'tuning-services'],
+        'carbikeSvcDetailing' => ['carbikeServices', 'Detailing Services', 'ডিটেইলিং সার্ভিস', '✨', 'detailing-services'],
+        'carbikeSvcTaxi' => ['carbikeServices', 'Taxi Services', 'ট্যাক্সি সার্ভিস', '🚕', 'taxi-services'],
+        'carbikeSvcWash' => ['carbikeServices', 'Car Wash', 'কার ওয়াশ', '🧽', 'car-wash'],
     ];
 }
 
@@ -246,6 +259,10 @@ function add_extra_categories(): void
             continue;
         }
         $parentId = $parentKey ? ($ids[$parentKey] ?? null) : null;
+        if ($parentKey && !$parentId) {
+            $parentId = (int) scalar('SELECT id FROM categories WHERE slug = ?', [$parentKey]) ?: null;
+            if ($parentId) { $ids[$parentKey] = $parentId; }
+        }
         if ($parentKey && !$parentId) {
             continue;
         }
@@ -272,14 +289,14 @@ function add_extra_categories(): void
 function ensure_extra_categories(): void
 {
     try {
-        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v7'")) {
+        if (scalar("SELECT COUNT(*) FROM settings WHERE k = 'extra_cats_v8'")) {
             return;
         }
         if ((int) scalar('SELECT COUNT(*) FROM categories') === 0) {
             return; // fresh install: the seeder adds them
         }
         add_extra_categories();
-        insert('settings', ['k' => 'extra_cats_v7', 'v_en' => '1', 'v_bn' => null]);
+        insert('settings', ['k' => 'extra_cats_v8', 'v_en' => '1', 'v_bn' => null]);
     } catch (Throwable $e) {
         error_log('SaleBari ensure_extra_categories: ' . $e->getMessage());
     }
