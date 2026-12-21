@@ -213,3 +213,18 @@ function stockout_products(): array
         'electronics/tv-video/wireless-display-adapter' => ['AnyCast M9 Plus Wireless Display Adapter', 'এনিকাস্ট M9 প্লাস ওয়্যারলেস ডিসপ্লে অ্যাডাপ্টার', '৳1,500', 'assets/stockout/anycast-m9-plus-wireless-display-adapter.webp'],
     ];
 }
+
+/** More than one placeholder product for some categories: [category path, title_en, title_bn, price, image]. */
+function stockout_products_more(): array
+{
+    return [
+        ['export/leather-items', "Genuine Leather Men's Wallet", 'আসল চামড়ার পুরুষদের মানিব্যাগ', '৳1,200', 'assets/stockout/genuine-leather-men-s-wallet.webp'],
+        ['export/leather-items', 'Leather Laptop Bag 15.6 inch', 'চামড়ার ল্যাপটপ ব্যাগ ১৫.৬ ইঞ্চি', '৳4,500', 'assets/stockout/leather-laptop-bag-15-6-inch.webp'],
+        ['export/leather-items', 'Leather Ladies Handbag', 'চামড়ার লেডিস হ্যান্ডব্যাগ', '৳3,800', 'assets/stockout/leather-ladies-handbag.webp'],
+        ['export/leather-items', 'Leather Formal Shoes for Men', 'পুরুষদের চামড়ার ফরমাল জুতা', '৳3,500', 'assets/stockout/leather-formal-shoes-for-men.webp'],
+        ['export/jute-items', 'Jute Shopping Bag (Pack of 10)', 'পাটের শপিং ব্যাগ (১০টির প্যাক)', '৳1,500', 'assets/stockout/jute-shopping-bag-pack-of-10.webp'],
+        ['export/jute-items', 'Jute Tote Bag with Handle', 'হাতলসহ পাটের টোট ব্যাগ', '৳450', 'assets/stockout/jute-tote-bag-with-handle.webp'],
+        ['export/jute-items', 'Jute Floor Rug 4x6 ft', 'পাটের ফ্লোর রাগ ৪x৬ ফুট', '৳2,800', 'assets/stockout/jute-floor-rug-4x6-ft.webp'],
+        ['export/jute-items', 'Jute Basket Set (3 pcs)', 'পাটের ঝুড়ি সেট (৩টি)', '৳1,200', 'assets/stockout/jute-basket-set-3-pcs.webp'],
+    ];
+}

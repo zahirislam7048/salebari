@@ -164,6 +164,12 @@ function category_packs(): array
         'electronics/radio' => ['a' => 'Radio listings cover portable and home radios.',
             't' => ['Check the bands supported (FM, AM, shortwave) and the reception.', 'Check the power source: batteries, mains or both.', 'Ask about the warranty and the condition of the antenna.'],
             'q' => 'Which radio bands do I need?', 'r' => 'FM is common for local stations. If you want to listen to distant stations, look for a model with AM or shortwave as well.'],
+        'export/leather-items' => ['a' => 'Bangladesh makes leather goods such as wallets, bags, belts and shoes for buyers at home and abroad. Leather items listed here can be bought as single pieces or, from some sellers, in wholesale and export quantities.',
+            't' => ['Ask what type of leather it is: full grain, top grain, split or bonded.', 'Look closely at the stitching, edges and lining in the photos, or ask for a sample.', 'For wholesale or export orders, ask for the minimum order quantity, lead time and shipping terms.'],
+            'q' => 'How can I tell genuine leather from synthetic?', 'r' => 'Genuine leather has an uneven grain, a natural smell and rough fibres on the cut edge, while synthetic (PU) leather has a regular pattern and a smooth plastic edge. Ask the seller to confirm the leather type in writing.'],
+        'export/jute-items' => ['a' => 'Jute is known as the golden fibre of Bangladesh. Jute items such as shopping bags, tote bags, rugs, baskets and handicrafts are strong, biodegradable and popular with buyers who want plastic-free products.',
+            't' => ['Ask whether the item is 100% jute or a blend, and whether it is laminated inside.', 'Check the weave, the stitching and how the handles are attached.', 'For bulk or custom-printed orders, ask for the minimum order quantity, printing cost and delivery time.'],
+            'q' => 'Are jute bags really eco-friendly?', 'r' => 'Pure jute is a natural plant fibre that breaks down in soil, and a jute bag can be reused many times. Bags with a plastic lamination inside are less eco-friendly, so ask the seller before you buy.'],
     ];
 }
 

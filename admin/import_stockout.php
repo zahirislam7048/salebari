@@ -23,7 +23,14 @@ if (is_post()) {
         $byPath[$c['path']] = $c['row'];
     }
     $report = ['added' => [], 'images' => [], 'skipped' => [], 'missing' => []];
+    $list = [];
     foreach (stockout_products() as $path => [$en, $bn, $price, $img]) {
+        $list[] = [$path, $en, $bn, $price, $img, true];    // only into an empty category
+    }
+    foreach (stockout_products_more() as [$path, $en, $bn, $price, $img]) {
+        $list[] = [$path, $en, $bn, $price, $img, false];   // added even when the category has products
+    }
+    foreach ($list as [$path, $en, $bn, $price, $img, $onlyIfEmpty]) {
         $cat = $byPath[$path] ?? null;
         if (!$cat) { $report['missing'][] = $path; continue; }
         // already imported earlier without a picture: just add the picture
@@ -37,7 +44,7 @@ if (is_post()) {
             }
             continue;
         }
-        if ((int) scalar("SELECT COUNT(*) FROM products WHERE category_id = ? AND status = 'active'", [$cat['id']]) > 0) {
+        if ($onlyIfEmpty && (int) scalar("SELECT COUNT(*) FROM products WHERE category_id = ? AND status = 'active'", [$cat['id']]) > 0) {
             $report['skipped'][] = $path; continue;
         }
         insert('products', [
@@ -59,9 +66,9 @@ if (is_post()) {
 admin_header('Import out-of-stock products');
 ?>
 <h1>Import out-of-stock products</h1>
-<p>Adds one out-of-stock product (SaleBari stall) to each of <?= count(stockout_products()) ?> leaf categories that have no active product yet.</p>
+<p>Adds one out-of-stock product (SaleBari stall) to each of <?= count(stockout_products()) ?> leaf categories that have no active product yet, plus <?= count(stockout_products_more()) ?> more products for categories that get several. Products already imported are skipped.</p>
 <?php if ($report): ?>
-  <p><strong>Added:</strong> <?= count($report['added']) ?> · <strong>Pictures added:</strong> <?= count($report['images']) ?> · <strong>Skipped (already had a product):</strong> <?= count($report['skipped']) ?> · <strong>Category not found:</strong> <?= count($report['missing']) ?></p>
+  <p><strong>Added:</strong> <?= count($report['added']) ?> · <strong>Pictures added:</strong> <?= count($report['images']) ?> · <strong>Skipped (already there):</strong> <?= count($report['skipped']) ?> · <strong>Category not found:</strong> <?= count($report['missing']) ?></p>
   <?php if ($report['missing']): ?><pre><?= e(implode("\n", $report['missing'])) ?></pre><?php endif; ?>
 <?php else: ?>
   <form method="post"><?= csrf_field() ?><button type="submit">Run import</button></form>
