@@ -177,6 +177,26 @@ function category_packs(): array
 function category_leaf_notes(): array
 {
     return [
+        // export
+        'export/leather-items/footwear' => 'Leather footwear here includes formal shoes, loafers, sandals and boots. Check the upper and sole material, the stitching, the size chart and whether the lining is leather.',
+        'export/leather-items/bags' => 'Leather bags include handbags, laptop bags, backpacks and travel bags. Check the leather type, zips and hardware, the inner lining and the strap stitching.',
+        'export/leather-items/wallets-small-goods' => 'Small leather goods include wallets, card holders, key rings and passport covers. Check the edge finish, the number of slots and the stitching at the corners.',
+        'export/leather-items/belts' => 'Leather belts come in formal, casual and reversible styles. Check whether it is one piece of leather or bonded layers, the buckle metal and the available lengths.',
+        'export/leather-items/jackets-apparel' => 'Leather apparel includes jackets, vests and coats. Check the hide (cow, sheep or goat), the lining, the zips and the size chart before ordering.',
+        'export/leather-items/gloves' => 'Leather gloves are made for fashion, driving and industrial work. Check the leather grade, the lining, the cuff style and the size.',
+        'export/leather-items/finished-leather' => 'Finished leather is tanned hide sold to factories and makers by the square foot. Check the hide type, thickness, finish, colour and the minimum order.',
+        'export/leather-items/home-decor' => 'Leather home decor includes coasters, trays, photo frames and desk organisers. Check the leather type, the finish and whether it is hand stitched.',
+        'export/jute-items/rugs' => 'Jute rugs are handwoven or braided floor rugs. Check the size, weave, backing and whether it is pure jute or mixed with cotton.',
+        'export/jute-items/carpets' => 'Jute carpets cover larger floors than rugs. Check the size, thickness, weave and whether it has an anti-slip backing.',
+        'export/jute-items/placemats' => 'Jute placemats protect the dining table and come round or rectangular. Check the size, the edge finish and how to clean them.',
+        'export/jute-items/bags' => 'Jute bags include shopping, tote, lunch and promotional bags. Check the size, the GSM of the jute, the handle type and whether it is laminated inside.',
+        'export/jute-items/sacks-hessian' => 'Jute sacks and hessian cloth are used to pack rice, sugar, grain and other goods. Check the capacity, the weave (porosity), the weight per bag and the order quantity.',
+        'export/jute-items/yarn-twine' => 'Jute yarn and twine are sold by weight or count for packing, crafts and weaving. Check the ply, thickness and the weight per roll.',
+        'export/jute-items/home-decor' => 'Jute home decor includes wall hangings, shika, lampshades and table runners. Check the size, the colours used and whether it is handmade.',
+        'export/jute-items/baskets-storage' => 'Jute baskets are used for storage, laundry and plants. Check the size, whether it holds its shape, the handles and any inner lining.',
+        'export/jute-items/fashion-accessories' => 'Jute fashion items include sandals, shoes, hats and jewellery. Check the size, the sole material and the comfort of the strap.',
+        'export/jute-items/fabric-diversified' => 'Jute fabric and diversified products include jute cloth, geotextile and packaging made from jute. Check the GSM, width, weave and the minimum order.',
+        'export/jute-items/raw-jute-fiber' => 'Raw jute is sold by grade and weight to mills and exporters. Check the variety (tossa or white), the grade, the moisture and the colour.',
         // car & bike
         'car-bike/accessories/dashcam' => 'A dashcam records the road ahead, and sometimes inside the car, as evidence in an accident. Check the video quality, night recording, storage and loop recording.',
         'car-bike/accessories/engine-oil' => 'Engine oil lubricates and cools the engine. Choose the grade and specification your owner\'s manual recommends, and buy sealed containers from a trusted seller.',
