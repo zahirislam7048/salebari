@@ -461,5 +461,19 @@ function category_attribute_sets(): array
             ['Tuning', 'Analogue dial or digital tuning with presets', 'Digital tuning finds and stores stations easily.'],
             ['Extras', 'Torch, USB / memory card player, Bluetooth', 'Extras make it useful as an emergency device.'],
         ]],
+
+        /* ---------------- Export ---------------- */
+        'export/leather-items' => ['verbs' => ['check the leather', 'compare', 'order', 'ship'], 'attrs' => [
+            ['Leather type', 'Full grain, top grain, corrected grain, split, bonded or synthetic (PU)', 'Full and top grain last longest; bonded and PU are cheaper and wear faster.'],
+            ['Tanning', 'Chrome tanned, vegetable tanned or combination', 'Vegetable tanned leather ages with a patina; chrome tanned is softer and more even in colour.'],
+            ['Stitching and finish', 'Machine or hand stitched; edge painting; lining material', 'Even, tight stitching and sealed edges show how well the item was made.'],
+            ['Order size', 'Single piece, wholesale or export order (MOQ)', 'Export and wholesale prices depend on quantity, so ask for the minimum order quantity.'],
+        ]],
+        'export/jute-items' => ['verbs' => ['check the weave', 'compare', 'order', 'ship'], 'attrs' => [
+            ['Material', '100% jute, jute-cotton blend or laminated jute', 'Pure jute is fully biodegradable; laminated jute holds liquids but is less eco-friendly.'],
+            ['Weave and weight', 'Hessian, burlap or fine weave; fabric weight in GSM', 'A heavier, tighter weave carries more weight and lasts longer.'],
+            ['Handle and finish', 'Jute, cotton or rope handles; plain, printed or embroidered', 'Reinforced handles and clean seams matter for shopping and tote bags.'],
+            ['Order size', 'Single piece, wholesale or export order (MOQ), custom printing', 'Custom logo printing and export prices usually need a minimum order quantity.'],
+        ]],
     ];
 }
