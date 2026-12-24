@@ -324,8 +324,8 @@ function guide_pages(): array
         /* ------------------------------------------------------------------ */
         'joint-venture-for-landowners' => [
             'short' => ['Joint venture for landowners', 'জমির মালিকদের জয়েন্ট ভেঞ্চার'],
-            'title' => 'Joint Venture with a Developer: What Landowners Should Know',
-            'h1' => ['Joint Venture with a Developer: What Landowners Should Know', 'ডেভেলপারের সাথে জয়েন্ট ভেঞ্চার: জমির মালিকদের যা জানা দরকার'],
+            'title' => 'Apartment Developer for Landowners: Joint Venture Guide',
+            'h1' => ['Apartment Developer for Landowners: Joint Venture Guide', 'ডেভেলপারের সাথে জয়েন্ট ভেঞ্চার: জমির মালিকদের যা জানা দরকার'],
             'descr' => 'How a landowner and developer joint venture works in Bangladesh, how it differs from selling the land, how to choose a developer, what the agreement should cover and how to protect yourself.',
             'lead' => ['In a joint venture the landowner provides the land and the developer builds on it, and both share the finished flats. It can suit owners who want built space instead of a lump sum, but the agreement decides who is protected. This is general information, not legal advice.',
                        'জয়েন্ট ভেঞ্চারে জমির মালিক জমি দেন আর ডেভেলপার তাতে ভবন বানান, এবং তৈরি ফ্ল্যাট দুপক্ষ ভাগ করে নেয়। একবারে টাকার বদলে তৈরি জায়গা চান এমন মালিকদের জন্য এটি মানানসই হতে পারে, তবে চুক্তিই ঠিক করে কে সুরক্ষিত থাকবেন। এটি সাধারণ তথ্য, আইনি পরামর্শ নয়।'],
@@ -436,8 +436,8 @@ function guide_pages(): array
         /* ------------------------------------------------------------------ */
         'hidden-costs-of-buying-a-flat-in-bangladesh' => [
             'short' => ['Costs beyond the price', 'দামের বাইরের খরচ'],
-            'title' => 'Hidden Costs of Buying a Flat in Bangladesh',
-            'h1' => ['Hidden Costs of Buying a Flat in Bangladesh', 'ফ্ল্যাট কেনার লুকানো খরচ'],
+            'title' => 'Average Cost to Buy a Flat in Bangladesh: Hidden Costs',
+            'h1' => ['Average Cost to Buy a Flat in Bangladesh: Hidden Costs', 'ফ্ল্যাট কেনার লুকানো খরচ'],
             'descr' => 'The costs beyond the price when you buy a flat in Bangladesh: registration and taxes, parking, utility connections, service charges, interior work and bank fees, with a way to list them all before you sign.',
             'lead' => ['The price on the brochure is rarely the full cost. Registration, parking, utility connections, charges and fit-out can add up. This guide lists the usual extra costs so you can ask for each one in writing. It gives no amounts, because they change: ask for the current figure for each.',
                        'ব্রোশিওরের দামই সাধারণত পূর্ণ খরচ নয়। রেজিস্ট্রেশন, পার্কিং, ইউটিলিটি সংযোগ, বিভিন্ন চার্জ ও সাজসজ্জা মিলে অঙ্ক বাড়তে পারে। এখানে সাধারণ বাড়তি খরচের তালিকা আছে, যাতে প্রতিটি লিখিত চাইতে পারেন। অঙ্ক দেওয়া হয়নি, কারণ তা বদলায়: প্রতিটির বর্তমান অঙ্ক জিজ্ঞাসা করুন।'],

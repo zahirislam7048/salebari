@@ -48,7 +48,7 @@ function category_keywords(): array
         '/car-bike/commercial-vehicle/truck/' => 'Truck Price in Bangladesh',
         '/car-bike/commercial-vehicle/tractor/' => 'Tractor Price in Bangladesh',
         '/car-bike/commercial-vehicle/bus/' => 'Bus Price in Bangladesh',
-        '/car-bike/rental/pickup-rental/' => 'Pickup Rent in Bangladesh',
+        '/car-bike/rental/pickup-rental/' => 'Pickup Truck Rental Cost in Bangladesh',
         '/car-bike/rental/ambulance-service/' => 'Ambulance Service in Bangladesh',
         '/real-estate/sanitary/commode/' => 'Commode Price in Bangladesh',
         '/real-estate/sanitary/basin/' => 'Basin Price in Bangladesh',
@@ -111,7 +111,7 @@ function category_keywords(): array
         '/household/bedding/' => 'Bedding Items Price in Bangladesh',
         '/household/bedding/bed-sheet/' => 'Bed Sheet Price in Bangladesh',
         '/household/bedding/mosquito-net/' => 'Mosquito Net Price in Bangladesh',
-        '/household/bedding/mattress/' => 'Mattress Price in Bangladesh',
+        '/household/bedding/mattress/' => 'Best Mattress Price in Bangladesh',
         '/household/bedding/pillow/' => 'Pillow Price in Bangladesh',
         '/household/bedding/cushion/' => 'Cushion Price in Bangladesh',
         '/household/bedding/sofa-foam/' => 'Sofa Foam Price in Bangladesh',
@@ -136,7 +136,7 @@ function category_keywords(): array
         '/household/cleaner/basket/' => 'Basket Price in Bangladesh',
         '/household/pest-control/' => 'Pest Control in Dhaka',
         '/household/pest-control/mosquito-killer/' => 'Mosquito Killer Price in Bangladesh',
-        '/household/pest-control/pest-control-service/' => 'Pest Control Service in Dhaka',
+        '/household/pest-control/pest-control-service/' => 'Pest Control and Bed Bug Treatment Cost in Dhaka',
         '/household/kitchenware/' => 'Kitchen Items Price in Bangladesh',
         '/household/kitchenware/crockeries/' => 'Dinner Set Price in Bangladesh',
         '/household/kitchenware/vegetable-cutter/' => 'Vegetable Cutter Price in Bangladesh',
@@ -154,7 +154,7 @@ function category_keywords(): array
         '/household/stationery-craft/pen/' => 'Pen Price in Bangladesh',
         '/household/stationery-craft/measuring-tape/' => 'Measuring Tape Price in Bangladesh',
         '/household/bathroom-accessories/' => 'Bathroom Accessories Price in Bangladesh',
-        '/household/bathroom-accessories/toilet-seat/' => 'Toilet Seat Price in Bangladesh',
+        '/household/bathroom-accessories/toilet-seat/' => 'Best Toilet Seat Price in Bangladesh',
         '/electronics/' => 'Electronics Price in Bangladesh',
         '/electronics/cooling-heating/' => 'Cooling Appliances Price in Bangladesh',
         '/electronics/cooling-heating/air-conditioner/' => 'AC Price in Bangladesh',
@@ -165,8 +165,8 @@ function category_keywords(): array
         '/electronics/cooling-heating/air-cooler/' => 'Air Cooler Price in Bangladesh',
         '/electronics/cooling-heating/room-heater/' => 'Room Heater Price in Bangladesh',
         '/electronics/cooling-heating/fan/' => 'Ceiling Fan Price in Bangladesh',
-        '/electronics/cooling-heating/air-purifier/' => 'Air Purifier Price in Bangladesh',
-        '/electronics/cooling-heating/humidifier/' => 'Humidifier Price in Bangladesh',
+        '/electronics/cooling-heating/air-purifier/' => 'Best Air Purifier Price in Bangladesh',
+        '/electronics/cooling-heating/humidifier/' => 'Best Humidifier Price in Bangladesh',
         '/electronics/cooling-heating/dehumidifier/' => 'Dehumidifier Price in Bangladesh',
         '/electronics/cooling-heating/water-heater-geyser/' => 'Water Heater and Geyser Price in Bangladesh',
         '/electronics/tv-video/' => 'TV Price in Bangladesh',
@@ -191,7 +191,7 @@ function category_keywords(): array
         '/electronics/home-appliance/dishwasher/' => 'Dishwasher Price in Bangladesh',
         '/electronics/home-appliance/refrigerator/' => 'Refrigerator Price in Bangladesh',
         '/electronics/home-appliance/washing-machine/' => 'Washing Machine Price in Bangladesh',
-        '/electronics/home-appliance/microwave-oven/' => 'Microwave Oven Price in Bangladesh',
+        '/electronics/home-appliance/microwave-oven/' => 'Best Microwave Oven Price in Bangladesh',
         '/electronics/home-appliance/blender/' => 'Blender Price in Bangladesh',
         '/electronics/home-appliance/air-diffuser/' => 'Air Diffuser Price in Bangladesh',
         '/electronics/home-appliance/air-fryer/' => 'Air Fryer Price in Bangladesh',
@@ -201,13 +201,13 @@ function category_keywords(): array
         '/electronics/home-appliance/iron/' => 'Iron Price in Bangladesh',
         '/electronics/home-appliance/food-maker/' => 'Food Maker Price in Bangladesh',
         '/electronics/home-appliance/electric-kettle/' => 'Electric Kettle Price in Bangladesh',
-        '/electronics/home-appliance/vacuum-cleaner/' => 'Vacuum Cleaner Price in Bangladesh',
+        '/electronics/home-appliance/vacuum-cleaner/' => 'Best Vacuum Cleaner Price in Bangladesh',
         '/electronics/home-appliance/rice-cooker/' => 'Rice Cooker Price in Bangladesh',
         '/electronics/home-appliance/thermos-container/' => 'Thermos Container Price in Bangladesh',
         '/electronics/home-appliance/sewing-machine/' => 'Sewing Machine Price in Bangladesh',
         '/electronics/home-appliance/dispenser/' => 'Dispenser Price in Bangladesh',
-        '/electronics/home-appliance/gas-stove/' => 'Gas Stove Price in Bangladesh',
-        '/electronics/home-appliance/kitchen-hood/' => 'Kitchen Hood Price in Bangladesh',
+        '/electronics/home-appliance/gas-stove/' => 'Best Gas Stove Price in Bangladesh',
+        '/electronics/home-appliance/kitchen-hood/' => 'Best Kitchen Hood Price in Bangladesh',
         '/electronics/home-appliance/roti-maker/' => 'Roti Maker Price in Bangladesh',
         '/electronics/home-appliance/barbeque-grill/' => 'Barbeque Grill Price in Bangladesh',
         '/electronics/home-appliance/bathroom-supplies/' => 'Bathroom Fittings Price in Bangladesh',
@@ -313,9 +313,23 @@ function category_lsi(string $path): array
 }
 
 /** Keyword-led meta description: main keyword first, then as many related terms as fit in 160 characters. */
-function category_kw_description(string $kw, array $lsi): string
+function category_kw_description(string $kw, array $lsi, array $range = []): string
 {
     $tail = ' on SaleBari, with photos, prices and direct seller contact.';
+    $n = (int) ($range['n'] ?? 0);
+    if ($n >= 2 && (float) $range['mn'] > 0 && (float) $range['mx'] > (float) $range['mn']) {
+        $offer = $kw . ' ' . date('Y') . ': ' . $n . ' offers from ৳' . number_format((float) $range['mn']) . ' to ৳' . number_format((float) $range['mx']) . '.';
+        $end = ' Compare and contact sellers directly on WhatsApp.';
+        for ($k = min(2, count($lsi)); $k >= 0; $k--) {
+            $mid = $k ? ' Compare ' . implode(', ', array_map('lsi_display', array_slice($lsi, 0, $k))) . ' and message sellers on WhatsApp.' : $end;
+            if (mb_strlen($offer . $mid) <= 160) {
+                return $offer . $mid;
+            }
+        }
+        if (mb_strlen($offer) <= 160) {
+            return $offer;
+        }
+    }
     for ($n = min(3, count($lsi)); $n >= 0; $n--) {
         $mid = $n ? '. Compare ' . implode(', ', array_map('lsi_display', array_slice($lsi, 0, $n))) . ' and more' : '. Compare offers from sellers across Bangladesh';
         $d = $kw . ' ' . date('Y') . $mid . $tail;
