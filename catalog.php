@@ -130,7 +130,7 @@ $name     = (string) $cat['name_en'];
 $icon     = $cat['icon'] ?: '🏷️';
 $isLeaf   = !$children;
 $canonPath = $selfPath . ($pg['page'] > 1 ? '?page=' . $pg['page'] : '');
-$descr     = $cityPage ? category_city_description($cat, $cityPage['name'], $scopeTotal) : category_seo_description($cat, $children, $total);
+$descr     = $cityPage ? category_city_description($cat, $cityPage['name'], $scopeTotal) : category_seo_description($cat, $children, $total, (array) (row("SELECT COUNT(*) AS n, MIN(p.price_num) AS mn, MAX(p.price_num) AS mx $from AND p.price_num > 0", $ids) ?: []));
 $seoTitle  = $cityPage ? category_city_title($cat, $cityPage['name']) : category_seo_title($cat);
 $headingName = $cityPage ? $name . ' in ' . $cityPage['name'] : $name;
 // filtered / sorted views and empty city pages stay out of search results

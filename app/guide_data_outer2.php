@@ -232,7 +232,7 @@ function guide_pages_outer2(): array
 
         'radio-bands-fm-am-shortwave' => sbg('electronics/radio',
             ['FM, AM and shortwave', 'FM, AM ও শর্টওয়েভ'],
-            ['Radio Bands: FM, AM and Shortwave Explained', 'রেডিও ব্যান্ড: FM, AM আর শর্টওয়েভ'],
+            ['Ham Radio vs Shortwave vs FM and AM: Radio Bands Explained', 'রেডিও ব্যান্ড: FM, AM আর শর্টওয়েভ'],
             'See what FM, AM (medium wave) and shortwave each pick up, so you can choose a radio for city listening, rural areas or international broadcasts.',
             ['FM gives clear sound for local stations within a city or district. AM (medium wave) reaches further, especially at night, but with more noise; it is useful in rural areas. Shortwave (SW) carries international broadcasts across countries. A radio with FM, AM and several SW bands covers all three.',
              'FM শহর বা জেলার স্থানীয় স্টেশনের পরিষ্কার শব্দ দেয়। AM (মিডিয়াম ওয়েভ) বেশি দূরে যায়, বিশেষ করে রাতে, তবে শব্দে বেশি গোলমাল; গ্রামে কাজে লাগে। শর্টওয়েভ (SW) দেশ ছাড়িয়ে আন্তর্জাতিক সম্প্রচার আনে। FM, AM আর কয়েকটি SW ব্যান্ডের রেডিওতে তিনটিই ধরা যায়।'],
@@ -252,6 +252,7 @@ function guide_pages_outer2(): array
             ],
             [
                 ['Why is AM clearer at night?', 'At night the upper atmosphere reflects medium-wave signals, so distant stations come in better.', 'রাতে AM কেন পরিষ্কার?', 'রাতে বায়ুমণ্ডলের ওপরের স্তর মিডিয়াম ওয়েভ ফিরিয়ে দেয়, তাই দূরের স্টেশন ভালো আসে।'],
+                ['What is the difference between ham radio and shortwave listening?', 'Shortwave listening means receiving broadcasts with an ordinary receiver, and anyone can do it. Ham (amateur) radio means transmitting and talking to other operators, which needs a licence; in Bangladesh that is issued by the BTRC.', 'হ্যাম রেডিও আর শর্টওয়েভ শোনার পার্থক্য কী?', 'শর্টওয়েভ শোনা মানে সাধারণ রিসিভারে সম্প্রচার শোনা, যে কেউ পারে। হ্যাম (অ্যামেচার) রেডিও মানে নিজে সম্প্রচার করে অন্য অপারেটরদের সাথে কথা বলা, যার জন্য লাইসেন্স লাগে; বাংলাদেশে সেটা দেয় BTRC।'],
                 ['Is a radio useful in an emergency?', 'Yes. During cyclones and floods, warnings are broadcast on radio, and a battery radio works without mobile network.', 'জরুরি অবস্থায় কি রেডিও কাজে লাগে?', 'হ্যাঁ। ঘূর্ণিঝড় আর বন্যায় রেডিওতে সতর্কবার্তা প্রচার হয়, আর ব্যাটারির রেডিও মোবাইল নেটওয়ার্ক ছাড়াই চলে।'],
             ],
             ['speaker-power-rms-vs-peak', 'water-resistance-ip-ratings'], ['cat:electronics/radio']),
